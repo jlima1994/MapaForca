@@ -1,0 +1,543 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema Serviço de Dia</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f4f6;color:#17212b}header{position:sticky;top:0;z-index:20;background:#172b3d;color:#fff;padding:14px 18px;box-shadow:0 2px 8px #0003}h1{margin:0 0 10px;font-size:22px}.nav{display:flex;flex-wrap:wrap;gap:6px}.nav button{border:1px solid #ffffff55;background:#24445f;color:#fff;border-radius:6px;padding:8px 11px;cursor:pointer;font-weight:700}.nav button.active{background:#fff;color:#172b3d}.wrap{padding:18px}.page{display:none}.page.active{display:block}.titlebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h2{margin:8px 0 12px}.note{font-size:12px;color:#667;margin:0 0 10px}.bar{display:flex;gap:8px;margin:10px 0}.btn{background:#24445f;color:#fff;border:0;border-radius:6px;padding:9px 13px;font-weight:bold;cursor:pointer}.tablebox{background:#fff;overflow:auto;border-radius:9px;box-shadow:0 2px 10px #0001;margin-bottom:20px}table{border-collapse:collapse;width:100%;min-width:1500px}th{background:#29465f;color:#fff;font-size:11px;padding:9px 5px;white-space:nowrap}td{border:1px solid #dbe1e6;padding:4px;min-width:115px}td.label{font-weight:bold;background:#eef2f5;min-width:190px}input,select{width:100%;padding:7px;border:1px solid #bdc8d1;border-radius:4px;background:#fff}.field{display:flex;gap:3px;min-width:125px}.search,.copy{border:0;border-radius:4px;background:#e5ebf0;cursor:pointer;font-weight:bold;padding:0 8px}.readonly{background:#edf1f4!important;color:#42505c}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;z-index:50}.modal.on{display:flex}.card{background:white;border-radius:9px;padding:18px;width:min(700px,94vw);max-height:78vh;overflow:auto}.result{padding:10px;border-bottom:1px solid #ddd;cursor:pointer}.result:hover{background:#eef3f7}.small{font-size:12px;color:#667}.config{display:flex;gap:10px;align-items:center;background:#fff;padding:12px;border-radius:8px;margin-bottom:16px}.config select{width:110px}.placeholder{background:#fff;padding:30px;border-radius:10px;box-shadow:0 2px 10px #0001}.rpm table{min-width:2050px}@media(max-width:700px){.wrap{padding:10px}.nav button{font-size:11px;padding:7px}.config{align-items:flex-start;flex-direction:column}}
+
+.appbar{background:#0b1728;color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.appbar b{margin-right:auto}.appbtn{border:1px solid #475569;background:#16243a;color:white;padding:8px 12px;border-radius:7px;cursor:pointer}.appbtn.primary{background:#16a34a;border-color:#16a34a;font-weight:800}.screen{display:none}.screen.active{display:block}.panel{max-width:1450px;margin:18px auto;padding:18px;background:#fff;border:1px solid #dbe2ea;border-radius:10px}.formgrid{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:10px}.formgrid label{font-size:12px;font-weight:700}.formgrid input,.formgrid select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px}.records{width:100%;border-collapse:collapse;margin-top:14px}.records th,.records td{border:1px solid #dbe2ea;padding:7px;text-align:left}.muted{color:#64748b}.danger{background:#b91c1c;color:#fff;border:0;border-radius:5px;padding:5px 8px}.resenha{width:100%;min-height:430px;padding:12px;font-family:monospace;white-space:pre-wrap}.menuCards{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:14px}.menuCard{padding:28px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;font-weight:800;font-size:18px;cursor:pointer;text-align:center}@media(max-width:900px){.formgrid,.menuCards{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important} .appbar b{flex-basis:100%;font-size:22px;margin-bottom:4px}.rpm-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(420px,1fr);gap:14px;overflow-x:auto;padding:8px 0}.rpm-team{border:1px solid #aab6c4;border-radius:8px;padding:12px;min-width:0;background:#fff}.rpm-team h3{margin:0 0 12px;text-align:center}.rpm-hours{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpm-team table{min-width:0;width:100%;table-layout:fixed}.rpm-team th:last-child{width:48px}.rpm-team input[type=checkbox]{width:auto}.rpm-team label{display:block;margin-bottom:8px}.rpm-team .field input{min-width:0;width:100%}.rpm-team td{min-width:0} .batch-panel{padding:12px;background:#eef2f5;border-radius:8px;margin:12px 0}.batch-panel table{min-width:850px}.batch-panel td{min-width:90px}.batch-panel input[type=radio]{width:auto}.modal-catalog-table{overflow-x:auto}.modal-catalog-table table{min-width:760px;margin-top:0}.modal-catalog-table td{min-width:0}.modal-order{display:flex;align-items:center;gap:6px;white-space:nowrap}.modal-order button{min-width:34px;min-height:34px;border:1px solid #aab6c4;border-radius:5px;background:#eef2f5;color:#172b3d;cursor:pointer;font-size:16px}.modal-order button:disabled{opacity:.4;cursor:default}.modal-order span{min-width:22px;text-align:right;font-weight:bold}#modAdmin{scroll-margin-top:12px}.ft-block{margin:20px 0;padding:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff}.ft-config{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}.ft-config label{font-size:12px;font-weight:bold;min-width:140px}.ft-mode{font-size:13px;color:#475569;margin:0 0 8px}.ft-team-table table{min-width:1100px}.ft-team-table td:first-child{min-width:58px}.ft-team-table td{min-width:120px}.ft-legacy-hours{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.ft-legacy-hours label{font-size:11px;flex:1;min-width:85px}.ft-legacy-hours input{width:100%}.ft-block .rpm-team table{min-width:0} @media(max-width:600px){.ft-block{padding:10px}.ft-config label{flex:1;min-width:120px}.ft-block .rpm-grid{grid-auto-columns:minmax(300px,1fr)}} 
+#page-ft .ft-personnel{margin:16px 0}
+.ft-personnel .titlebar{gap:10px;margin-bottom:14px}
+#ft-platoon{width:auto;min-width:160px;margin-left:8px;font-weight:600}
+#pages .field input:disabled,#pages .field button:disabled{cursor:not-allowed;background:#e5e9ed;color:#637180;border-color:#d1d9e0}
+#pages .field button:disabled{opacity:.6}
+#ft-general td:first-child,#ft-general td:nth-child(6){min-width:185px}
+@media(max-width:600px){.ft-personnel .titlebar{align-items:flex-start}#ft-platoon{margin:6px 0 0;width:100%}.ft-personnel .titlebar label{display:block;width:100%}}
+.driver-flag{display:inline-flex;gap:8px;align-items:center;margin:14px 12px 14px 0;font-weight:bold}
+.driver-flag input,.driver-cell input{width:auto;accent-color:#24445f}
+.records .driver-cell{text-align:center}
+.record-scroll{overflow:auto;max-height:560px;border:1px solid #dbe2ea;border-radius:8px;margin-bottom:18px}
+.record-scroll .records{min-width:100%;width:100%;margin:0;background:#fff}
+.record-scroll .records td,.record-scroll .records th{min-width:110px;vertical-align:middle;overflow-wrap:anywhere}
+.record-scroll .records td:last-child{min-width:148px}
+.record-scroll .records tr:nth-child(even) td{background:#f7fafc}
+.record-scroll .records thead{position:sticky;top:0;z-index:2}
+.record-scroll .records .filters th{background:#edf2f6;padding:5px}
+.record-scroll .records .filters input,.record-scroll .records .filters select{background:white;min-width:80px;max-width:100%;font:13px Arial,sans-serif;color:#172b3d}
+.record-scroll .records .filters :focus{outline:2px solid #1768a6}
+.record-scroll .records .filters .filter-used{border-color:#1768a6;background:#e6f3ff}
+.record-scroll .records .filter-check{min-width:81px}
+.filter-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 6px}
+.filter-tools output{font-size:13px;color:#41556b}
+.filter-tools button{padding:6px 10px;border:1px solid #bbcad6;color:#203e59;background:white;border-radius:6px;cursor:pointer}
+.filter-tools button:disabled{opacity:.56;cursor:default}
+#modAdmin .record-scroll table{min-width:1030px}
+#cadScreen .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+#cadScreen .formgrid label{display:block}
+#cadScreen .batch-panel [data-f=unidadeOrigem]{min-width:170px}
+#cadScreen .formgrid #cadRodas input{width:auto}
+#modCatalogRows .modal-order button:disabled{opacity:.36}
+@media(max-width:650px){.record-scroll{max-height:65vh}.record-scroll .records .filters input{font-size:16px}.panel{padding:12px}}
+</style></head><body><div id="loginBox" class="panel" style="max-width:420px"><h1>SERVIÇO DE DIA</h1><form id="loginForm"><label>Usuário<select id="loginSelect"><option value="">Carregando usuários...</option></select></label><p><label><input type="checkbox" id="manualLogin" style="width:auto"> Digitar usuário manualmente</label></p><label id="manualLoginLabel" hidden>Usuário<input id="loginUser" autocomplete="username" disabled></label><p><label>Senha<input id="loginPass" type="password" required autocomplete="current-password"></label></p><button class="appbtn primary">ENTRAR</button> <button type="button" id="forgot" class="appbtn">Esqueci a senha</button></form><p id="status" role="status">Carregando Firebase...</p></div><div id="protectedApp" hidden><div class="appbar"><b>SERVIÇO DE DIA<span id="who" hidden></span></b><button class="appbtn" onclick="showScreen('menuScreen')">MENU INICIAL</button><button class="appbtn" onclick="showMapa()">MAPA FORÇA</button><button class="appbtn primary" onclick="generateResenha()">GERAR RESENHA</button><button class="appbtn" onclick="showScreen('cadScreen')">CADASTROS</button><button class="appbtn" onclick="logoutApp()">SAIR</button></div>
+<div id="menuScreen" class="screen active"><div class="panel"><h1>Menu Inicial</h1><div class="menuCards"><div class="menuCard" onclick="openHistory()">HISTÓRICO DE RESENHAS</div><div class="menuCard" onclick="showMapa()">MAPA FORÇA</div><div class="menuCard" onclick="generateResenha()">GERAR RESENHA</div><div class="menuCard" onclick="showScreen('cadScreen')">CADASTROS</div><div class="menuCard" data-admin hidden onclick="showScreen('paramsScreen');renderParams();renderResParams()">PARÂMETROS</div><div class="menuCard" id="usersBtn" hidden onclick="showScreen('usersScreen');refreshUsers()">USUÁRIOS</div></div></div></div>
+<div id="cadScreen" class="screen"><div class="panel"><h1>Cadastros</h1><p id="cadNotice"></p><p data-admin hidden><button class="appbtn" type="button" onclick="document.getElementById('modAdmin').scrollIntoView({block:'start'})">MODALIDADES — CADASTRAR E ORDENAR</button></p><div data-admin hidden><h2>Solicitações pendentes</h2><p id="pendingError" role="status"></p><table class="records"><thead><tr><th>Categoria</th><th>CIA</th><th>Graduação</th><th>RE</th><th>QRA</th><th>Telefone</th><th>Unidade Ext.</th><th>Unidade de origem</th><th>Prefixo</th><th>Tipo</th><th>Ações</th></tr></thead><tbody id="pendingRows"></tbody></table></div><h2>Meus cadastros temporários</h2><table class="records"><thead><tr><th>Categoria</th><th>CIA</th><th>Graduação</th><th>RE</th><th>QRA</th><th>Telefone</th><th>Unidade Ext.</th><th>Unidade de origem</th><th>Prefixo</th><th>Tipo</th></tr></thead><tbody id="myTemporary"></tbody></table><h2>Policiais</h2><div class="batch-panel"><label>Quantidade para cadastro em lote <select id="batch-pol-count" style="width:90px"><option value="0">0</option></select></label><label style="margin-left:16px">CIA do lote <select id="batch-pol-cia" style="width:120px"><option value="">Selecione</option><option>EM</option><option>1ª</option><option>2ª</option><option>3ª</option><option>FT</option></select></label><div id="batch-pol-rows" class="tablebox"></div><button type="button" class="appbtn primary" id="batch-pol-save" hidden>CADASTRAR LOTE</button><p id="batch-pol-status" role="status"></p></div><div class="formgrid"><div><label>Graduação</label><select id="cadGrad"><option value="">Selecione</option><option>SD</option><option>CB</option><option>3º SGT</option><option>2º SGT</option><option>1º SGT</option><option>SUBTEN</option><option>ASP OF</option><option>2º TEN</option><option>1º TEN</option><option>CAP</option><option>MAJ</option><option>TEN CEL</option><option>CEL</option></select></div><div><label>CIA (se interno)</label><select id="cadPolCia" required><option value="">Selecione</option><option>EM</option><option>1ª</option><option>2ª</option><option>3ª</option><option>FT</option></select></div><div><label>RE</label><input id="cadRe"></div><div><label>QRA</label><input id="cadQra" required oninput="this.value=this.value.toLocaleUpperCase('pt-BR')" onblur="this.value=normalizeQra(this.value)"></div><div><label>Telefone</label><input id="cadTel" placeholder="Obrigatório p/ SGT, SUBTEN e oficiais"></div><div><label>Unidade Ext.</label><select id="cadExt" onchange="syncPoliceCia(cadExt,cadPolCia)"><option value="NÃO">NÃO</option><option value="SIM">SIM</option></select></div><label hidden id="cadOriginLabel">UNIDADE DE ORIGEM<input id="cadOrigin" disabled maxlength="120" list="unitHints" placeholder="Digite ou selecione"></label><datalist id="unitHints"></datalist><div style="align-self:end"><button class="appbtn primary" onclick="addPolicial()" id="savePol">CADASTRAR POLICIAL</button> <button type="button" id="cancelPol" hidden onclick="resetPol()">CANCELAR EDIÇÃO</button></div></div><table class="records"><thead><tr><th>Graduação</th><th>CIA</th><th>RE</th><th>QRA</th><th>Telefone</th><th>Unidade Ext.</th><th>Unidade de origem</th><th>Ações</th></tr></thead><tbody id="polBody"></tbody></table><h2 style="margin-top:28px">Viaturas</h2><div class="batch-panel"><label>Quantidade para cadastro em lote <select id="batch-via-count" style="width:90px"><option value="0">0</option></select></label><label style="margin-left:16px">CIA do lote <select id="batch-via-cia" style="width:120px"><option value="">Selecione</option><option>EM</option><option>1ª</option><option>2ª</option><option>3ª</option><option>FT</option></select></label><div id="batch-via-rows" class="tablebox"></div><button type="button" class="appbtn primary" id="batch-via-save" hidden>CADASTRAR LOTE</button><p id="batch-via-status" role="status"></p></div><div class="formgrid"><div><label>CIA</label><select id="cadCia"><option>EM</option><option>1ª</option><option>2ª</option><option>3ª</option><option>FT</option></select></div><div><label>Prefixo</label><input id="cadPrefixo"></div><div id="cadRodas"><label>Tipo de viatura *</label><label><input type="radio" name="tipoRodas" value="4" required> 4 RODAS</label> <label><input type="radio" name="tipoRodas" value="2" required> 2 RODAS</label></div><div style="align-self:end"><button class="appbtn primary" onclick="addViatura()" id="saveVia">CADASTRAR VIATURA</button> <button type="button" id="cancelVia" hidden onclick="resetVia()">CANCELAR EDIÇÃO</button></div></div><table class="records"><thead><tr><th>CIA</th><th>Prefixo</th><th>Tipo</th><th>Ações</th></tr></thead><tbody id="viaBody"></tbody></table></div><div class="panel" id="modAdmin" data-admin hidden><h2>Modalidades</h2><p>Cadastre, edite e reorganize as modalidades. Use as setas ↑ e ↓ para mudar a posição; a ordem é salva automaticamente e respeitada nas listas de seleção de cada companhia.</p><form id="modCatalogForm"><label>Descrição <input id="modName" required maxlength="120"></label> <label>Termo na resenha <input id="modTerm" maxlength="120" placeholder="Mesmo nome se vazio"></label> <fieldset id="modCias"><legend>Disponível nas companhias</legend><label style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><input style="width:auto" type="checkbox" value="1ª"> 1ª</label><label style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><input style="width:auto" type="checkbox" value="2ª"> 2ª</label><label style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><input style="width:auto" type="checkbox" value="3ª"> 3ª</label><label style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><input style="width:auto" type="checkbox" value="FT"> FT</label></fieldset><label class="driver-flag"><input id="modNoDriver" type="checkbox"> Sem motorista</label><span id="driverHint" class="muted" hidden>Viatura e motorista já são bloqueados nesta modalidade.</span><br><button class="appbtn primary" id="modSave">CADASTRAR</button> <button type="button" class="appbtn" onclick="cancelCatalog('mod')">CANCELAR EDIÇÃO</button></form><p id="modCatalogStatus" role="status"></p><div class="tablebox modal-catalog-table"><table class="records"><thead><tr><th>Ordem</th><th>Descrição</th><th>Termo na resenha</th><th>1ª CIA</th><th>2ª CIA</th><th>3ª CIA</th><th>FT</th><th>Sem motorista</th><th>Ação</th></tr></thead><tbody id="modCatalogRows"></tbody></table></div><p id="modOrderStatus" role="status" aria-live="polite" class="muted"></p></div></div>
+<div id="paramsScreen" class="screen"><div class="panel"><h2>Parâmetros — horários padrão</h2><p>CFP e SV DIA BTL. Os horários podem ser alterados individualmente no mapa.</p><form id="paramsForm"><div id="paramsRows"></div><p><button id="paramsSave" class="appbtn primary">SALVAR PADRÕES</button></p></form><p id="paramsStatus" role="status"></p></div><div class="panel"><h2>Parâmetros da resenha</h2><p>Configuração compartilhada. Horários sempre no formato XXHXX ÀS XXHXX.</p><form id="resParamsForm"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><label>Título<input id="rp_title" maxlength="300"></label><label>Identificação do batalhão<input id="rp_unit" maxlength="300"></label><label>Telefone do batalhão<input id="rp_phone" maxlength="300"></label><label>Título 1ª CIA<input id="rp_cia1" maxlength="300"></label><label>Título 2ª CIA<input id="rp_cia2" maxlength="300"></label><label>Título 3ª CIA<input id="rp_cia3" maxlength="300"></label><label>Título Força Tática<input id="rp_ft" maxlength="300"></label><label>Separador<input id="rp_separator" maxlength="300"></label><label>Rodapé adicional<input id="rp_footer" maxlength="300"></label></div><h3>Exibição</h3><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_date"> Exibir data</label><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_totals"> Exibir totais por companhia</label><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_re"> Exibir RE dos policiais</label><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_phones"> Exibir telefones</label><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_bold"> Negrito WhatsApp</label><label style="display:block;margin:8px 0"><input style="width:auto" type="checkbox" id="rp_pel"> Exibir pelotão nos títulos</label><p><button id="resParamsSave" class="appbtn primary">SALVAR PARÂMETROS</button> <button id="resParamsReset" type="button" class="appbtn" onclick="renderResParams(resDefaults)">RESTAURAR PADRÃO</button> <button type="button" class="appbtn" onclick="previewResParams()">PRÉVIA</button></p></form><p id="resParamsStatus" role="status"></p><textarea id="resPreview" class="resenha" readonly></textarea></div><div class="panel" data-admin hidden><h2>Modalidades e unidades</h2><p><button class="appbtn" type="button" onclick="showScreen('cadScreen');document.getElementById('modAdmin').scrollIntoView({block:'start'})">GERENCIAR MODALIDADES</button></p><h3>Unidades</h3><form id="unitCatalogForm"><label>Descrição <input id="unitName" required maxlength="120"></label> <button class="appbtn primary" id="unitSave">CADASTRAR</button> <button type="button" class="appbtn" onclick="cancelCatalog('unit')">CANCELAR EDIÇÃO</button></form><p id="unitCatalogStatus" role="status"></p><table class="records"><thead><tr><th>Descrição</th><th>Ação</th></tr></thead><tbody id="unitCatalogRows"></tbody></table></div></div><div id="usersScreen" class="screen"><div class="panel"><h2>Usuários</h2><form id="userForm"><input type="hidden" id="editUid"><div class="formgrid"><label>Nome<input id="userName" required></label><label>Usuário<input id="userLogin" required></label><label>Senha (nova ou inicial)<input id="userPassword" type="password" minlength="8"></label><label>Perfil<select id="userRole"><option>OPERADOR</option><option>ADMINISTRADOR</option></select></label><label>Ativo<select id="userActive"><option value="true">Sim</option><option value="false">Não</option></select></label></div><p><button class="appbtn primary">SALVAR</button> <button type="button" class="appbtn" onclick="clearUser()">NOVO</button></p></form><p>Gerenciamento requer Cloud Functions implantadas.</p><button type="button" class="appbtn" onclick="syncLoginDirectory().then(ok=>{if(ok)alert('Lista de login atualizada.')})">ATUALIZAR LISTA DE LOGIN</button><table class="records"><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Ativo</th><th>Ações</th></tr></thead><tbody id="userRows"></tbody></table></div></div><div id="resScreen" class="screen"><div class="panel"><h1>Resenha Final</h1><p class="muted">Resumo consolidado do Mapa Força. Linhas vazias são ignoradas.</p><textarea id="resText" class="resenha"></textarea><p><button class="appbtn primary" onclick="navigator.clipboard?.writeText(document.getElementById('resText').value)">COPIAR RESENHA</button> <button class="appbtn" onclick="showMapa()">VOLTAR AO MAPA</button></p></div></div>
+<div id="historyScreen" class="screen"><div class="panel"><h2>HISTÓRICO DE RESENHAS</h2><button class="appbtn" onclick="newHistory()">NOVA RESENHA</button> <button class="appbtn" onclick="openHistory()">ATUALIZAR</button><p><label>Data do serviço <input type="date" id="histFilter" onchange="renderHistory()"></label></p><p id="histStatus" role="status"></p><div class="tablebox"><table><thead><tr><th>DATA SERVIÇO</th><th>REGISTRO</th><th>PELOTÃO</th><th>RESPONSÁVEL</th><th>VERSÃO</th><th>AÇÕES</th></tr></thead><tbody id="histRows"></tbody></table></div></div></div><div id="mapScreen" class="screen"><header><h1>MAPA FORÇA</h1><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><label style="font-weight:700">DATA <input id="mapDate" type="date" style="width:160px;margin-left:6px"></label><button class="appbtn primary" onclick="generateResenha()">GERAR RESENHA</button></div><div style="padding:8px 0"><button class="appbtn" onclick="saveHistory(false)">SALVAR RESENHA / ALTERAÇÕES</button> <button class="appbtn" onclick="saveHistory(true)">SALVAR COMO NOVA</button> <button class="appbtn" onclick="openHistory()">HISTÓRICO</button> <span id="histMapStatus" role="status"></span></div><div class="nav" id="nav"></div></header><main class="wrap" id="pages"></main>
+<div class="modal" id="modal"><div class="card"><h3>Pesquisar no banco</h3><input id="q" placeholder="Digite RE, QRA, graduação, prefixo..." oninput="renderResults()"><div id="results"></div><button id="requestBtn" class="btn" onclick="openRequest()" hidden>+ CADASTRO PONTUAL</button><form id="requestForm" hidden><div id="requestFields"></div><button class="btn" type="submit">ENVIAR PARA APROVAÇÃO E USAR NO MAPA</button></form><div class="bar"><button class="btn" onclick="closeModal()">Fechar</button></div></div></div>
+<script>
+const pages=[['btl','BATALHÃO'],['cia1','1ª CIA'],['cia2','2ª CIA'],['cia3','3ª CIA'],['ft','FORÇA TÁTICA'],['dejem','DEJEM'],['delegada','DELEGADA']];
+const MODALIDADES=['COMANDO FORÇA PATRULHA (CFP)','COMANDO GRUPO PATRULHA (CGP)','RADIOPATRULHAMENTO','RPM','RONDA ESCOLAR MATUTINA','RONDA ESCOLAR VESPERTINA','RP INTERMEDIÁRIA','RP INTERMEDIÁRIA MATUTINA','RP INTERMEDIÁRIA NOTURNA','POP','BASE CLIPPER','SERVIÇO DE DIA','PROERD','FÓRUM','EQUIPE CMT CIA','OPERAÇÕES','RESERVA DE ARMAS'];
+const UNIDADES=['CPA-M/3','5º BPM/M','9º BPM/M','18º BPM/M','43º BPM/M'];
+const modalities=['COMANDO FORÇA PATRULHA (CFP)','COMANDO GRUPO PATRULHA (CGP)','RADIOPATRULHAMENTO (STATUS 01)','RONDA ESCOLAR (RE)','POP','BASE CLIPPER','SERVIÇO DE DIA','PROERD','FÓRUM'];
+let target=null,type=null,encRow=null;
+function normalizeQra(v){return String(v??'').trim().replace(/\s+/g,' ').toLocaleUpperCase('pt-BR').replace(/^(\p{L})(?:\s*\.\s*|\s+)(?=\p{L})/u,'$1. ')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function field(kind,role=''){return `<div class="field"><input data-kind="${kind}" data-role="${role}"><button class="search" type="button" onclick="searchDB(this,'${kind}','${role}')">⌕</button></div>`}
+function phone(){return `<input class="readonly phone" readonly title="Preenchido automaticamente pelo Encarregado cadastrado">`}
+function time(copy=true){return `<div class="field"><input type="time">${copy?'<button class="copy" type="button" title="Copiar horários da linha superior" onclick="copyTimes(this)">⧉</button>':''}</div>`}
+const modalCias=["1ª","2ª","3ª","FT"]; let modalScopes={};
+function defaultModalCias(name){return /^(CFP|COMANDO FOR[CÇ]A PATRULHA(?:\s*\(CFP\))?)$/i.test(name.trim())?["FT"]:[...modalCias]}
+function modalidadesDaTabela(id){const cia=({"cia1-normal":"1ª","cia2-normal":"2ª","cia3-normal":"3ª","ft-general":"FT"})[id];return MODALIDADES.filter(x=>!cia||((modalScopes[x]??defaultModalCias(x)).includes(cia)&&(!/^cia[123]-normal$/.test(id)||defaultModalCias(x).includes(cia))))}
+function modalSelect(id){return `<select><option value="">Selecione</option>${modalidadesDaTabela(id).map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}
+function normalTable(id,count){return `<div class="bar"><button class="btn" onclick="addNormal('${id}')">+ INCLUIR LINHA</button>${/^cia[123]-normal$/.test(id)?`<label style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" class="rp-flag" data-table="${id}" onchange="if(this.checked){applyRp(this.dataset.table);this.checked=false}"> Reaplicar horário padrão do pelotão — RADIOPATRULHAMENTO / CGP</label>`:''}</div><div class="tablebox"><table><thead><tr><th>MODALIDADE</th><th>OBS.</th><th>VIATURA</th><th>HR.INICIAL</th><th>HR.FINAL</th><th>ENCARREGADO</th><th>TELEFONE</th><th>MOTORISTA</th><th>AUXILIAR 01</th><th>AUXILIAR 02</th></tr></thead><tbody id="${id}" data-init="${count}"></tbody></table></div>`}
+function rpmOptions(max,selected){return Array.from({length:max+1},(_,i)=>`<option value="${i}" ${i===selected?'selected':''}>${String(i).padStart(2,'0')}</option>`).join('')}
+function rpmResize(id,n){const rocam=id==='ft-moto';let root=document.getElementById(id);if(n<root.children.length&&!confirm('Remover as últimas equipes e seus dados?')){document.getElementById(id+'-count').value=root.children.length;return}while(root.children.length>n)root.lastElementChild.remove();while(root.children.length<n){let i=root.children.length+1,card=document.createElement('section');card.className='rpm-team';card.innerHTML=`<h3>EQUIPE ${String(i).padStart(2,'0')}</h3>${rocam?'':`<div class="rpm-hours"><label>HR. INICIAL${time(false)}</label><label>HR. FINAL${time(false)}</label></div>`}<label>QUANTIDADE DE POLICIAIS <select class="rpm-count" onchange="rpmPeople(this.closest('.rpm-team'),+this.value)">${rpmOptions(20,2)}</select></label><label>OBS. <input class="rpm-obs"></label><table><thead><tr><th>VIATURA</th><th>POLICIAL</th><th>ENC.</th></tr></thead><tbody></tbody></table>`;root.appendChild(card);rpmPeople(card,2)}}
+function rpmPeople(card,n){let body=card.querySelector('tbody');if(n<body.children.length&&!confirm('Remover os últimos policiais e seus dados?')){card.querySelector('.rpm-count').value=body.children.length;return}while(body.children.length>n)body.lastElementChild.remove();while(body.children.length<n){let row=document.createElement('tr');row.innerHTML=`<td>${field('viatura')}</td><td>${field('policial')}</td><td><input type="checkbox" class="rpm-enc" aria-label="Encarregado" onchange="if(this.checked)this.closest('.rpm-team').querySelectorAll('.rpm-enc').forEach(x=>{if(x!==this)x.checked=false})"></td>`;body.appendChild(row)}}
+function motoTable(id,label){if(/^cia[123]-moto$/.test(id))return `<h2>${label}</h2><div class="bar"><label>QUANTIDADE DE EQUIPES <select id="${id}-count" onchange="rpmResize('${id}',+this.value)">${rpmOptions(20,0)}</select></label></div><div class="rpm-grid" id="${id}"></div>`;return `<h2>${label}</h2><p class="note">3 linhas abertas por padrão. É possível incluir outras linhas.</p><div class="bar"><button class="btn" onclick="addMoto('${id}','${label.startsWith('ROCAM')?'ROCAM':'RPM'}')">+ INCLUIR LINHA</button></div><div class="tablebox rpm"><table><thead><tr><th>MODALIDADE</th><th>OBS.</th><th>HR.INICIAL</th><th>HR.FINAL</th><th>VIATURA</th><th>ENCARREGADO</th><th>VIATURA</th><th>AUXILIAR 01</th><th>VIATURA</th><th>AUXILIAR 02</th><th>VIATURA</th><th>AUXILIAR 03</th><th>VIATURA</th><th>AUXILIAR 04</th></tr></thead><tbody id="${id}"></tbody></table></div>`}
+function ciaPage(key,name,count=10,moto='RADIOPATRULHAMENTO COM MOTOCICLETA (RPM)'){return `<section class="page" id="page-${key}"><div class="titlebar"><h2>${name}</h2></div><p class="note">${count} linhas abertas por padrão. Nos horários, ⧉ copia HR.INICIAL e HR.FINAL da linha superior.</p>${normalTable(key+'-normal',count)}${motoTable(key+'-moto',moto)}</section>`}
+function ftHours(id){return `<div class="ft-config"><label>HR. INICIAL<input id="${id}-ini" type="time"></label><label>HR. FINAL<input id="${id}-fim" type="time"></label><label>QUANTIDADE DE EQUIPES<select id="${id}-count" onchange="${id==='ft-moto'?'rpmResize':'resizeFt'}('${id}',+this.value)">${rpmOptions(20,0)}</select></label></div>`}
+function ftGroup(id,title,mod){return `<section class="ft-block"><h2>${title}</h2><p class="ft-mode">Modalidade padrão: <strong>${mod}</strong></p>${ftHours(id)}${id==='ft-moto'?`<div class="rpm-grid" id="${id}"></div>`:`<div class="tablebox ft-team-table"><table><thead><tr><th>EQUIPE</th><th>OBS.</th><th>VIATURA</th><th>COMANDANTE</th><th>TELEFONE</th><th>MOTORISTA</th><th>AUXILIAR 01</th><th>AUXILIAR 02</th></tr></thead><tbody id="${id}"></tbody></table></div>`}</section>`}
+function ftPage(){
+ return `<section class="page" id="page-ft">
+   <h2>FORÇA TÁTICA</h2>
+   <section class="ft-block ft-personnel">
+     <div class="titlebar"><h2>Efetivo por modalidade</h2>
+       <label><strong>PELOTÃO DA FT</strong>
+         <select id="ft-platoon"><option value="">Selecione</option><option>1º PELOTÃO</option><option>2º PELOTÃO</option></select>
+       </label>
+     </div>
+     ${normalTable('ft-general',3)}
+   </section>
+   ${ftGroup('ft-normal','EQUIPES DE FORÇA TÁTICA','FT')}
+   ${ftGroup('ft-ra','EQUIPES DE RA','FT RA')}
+   ${ftGroup('ft-moto','EQUIPES DE ROCAM','ROCAM')}
+ </section>`;
+}
+function resizeFt(id,n){let root=document.getElementById(id),count=document.getElementById(id+'-count');if(n<root.children.length&&!confirm('Remover as últimas equipes e seus dados?')){count.value=root.children.length;return}while(root.children.length>n)root.lastElementChild.remove();while(root.children.length<n){let tr=document.createElement('tr');tr.innerHTML=`<td class="ft-number">${String(root.children.length+1).padStart(2,'0')}</td><td><input class="ft-obs" aria-label="Observações"></td><td>${field('viatura')}</td><td>${field('policial','encarregado')}</td><td>${phone()}</td><td>${field('policial','motorista')}</td><td>${field('policial','aux1')}</td><td>${field('policial','aux2')}</td>`;root.appendChild(tr);syncModality(tr)}}
+function ftSharedHours(id){return [document.getElementById(id+'-ini').value,document.getElementById(id+'-fim').value]}
+function ftRowHours(row,id){let special=row.querySelectorAll('.ft-legacy-hours input');return special.length?[special[0].value,special[1].value]:ftSharedHours(id)}
+function setFtLegacyHours(row,ini,fim){let el=document.createElement('div');el.className='ft-legacy-hours';el.innerHTML='<label>Horário individual (histórico)<input type="time"></label><label>Final individual<input type="time"></label><button type="button" onclick="this.parentElement.remove()">USAR HORÁRIO DO GRUPO</button>';let t=el.querySelectorAll('input');t[0].value=ini||'';t[1].value=fim||'';if(row.classList.contains('rpm-team'))row.querySelector('h3').after(el);else row.cells[1].appendChild(el)}
+function battalion(){return `<section class="page" id="page-btl"><h2>BATALHÃO</h2><div class="config"><strong>PELOTÃO DE SERVIÇO</strong><select id="pelotao"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><h2>Comando / Sobreaviso</h2><div class="tablebox"><table><thead><tr><th>FUNÇÃO</th><th>UNIDADE</th><th>ENCARREGADO</th><th>TELEFONE</th></tr></thead><tbody id="btl-top"></tbody></table></div><h2>Serviço</h2><div class="tablebox"><table><thead><tr><th>FUNÇÃO</th><th>VIATURA</th><th>HR.INICIAL</th><th>HR.FINAL</th><th>ENCARREGADO</th><th>TELEFONE</th><th>MOTORISTA</th><th>AUXILIAR 01</th><th>AUXILIAR 02</th><th>AUXILIAR 03</th></tr></thead><tbody id="btl-service"></tbody></table></div></section>`}
+function placeholder(key,name){return `<section class="page" id="page-${key}"><h2>${name}</h2><div class="placeholder">Página criada e disponível na navegação. A estrutura operacional será definida nas próximas etapas.</div></section>`}
+document.getElementById('nav').innerHTML=pages.map(([k,n])=>`<button data-page="${k}" onclick="showPage('${k}')">${n}</button>`).join('');
+document.getElementById('pages').innerHTML=battalion()+ciaPage('cia1','1ª CIA')+ciaPage('cia2','2ª CIA')+ciaPage('cia3','3ª CIA')+ftPage()+placeholder('dejem','DEJEM')+placeholder('delegada','DELEGADA');
+function showPage(k){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===k));document.getElementById('page-'+k).classList.add('active');location.hash=k}
+function addNormal(id){if(document.getElementById(id).rows.length>=500){alert('Limite de 500 linhas atingido.');return}let tr=document.createElement('tr');tr.innerHTML=`<td>${modalSelect(id)}</td><td>${field('texto')}</td><td>${field('viatura')}</td><td>${time()}</td><td>${time()}</td><td>${field('policial','encarregado')}</td><td>${phone()}</td><td>${field('policial','motorista')}</td><td>${field('policial','aux1')}</td><td>${field('policial','aux2')}</td>`;document.getElementById(id).appendChild(tr)}
+function addMoto(id,label){let tr=document.createElement('tr');tr.innerHTML=`<td><input value="${label}" readonly class="readonly"></td><td>${field('texto')}</td><td>${time()}</td><td>${time()}</td><td>${field('viatura')}</td><td>${field('policial','encarregado')}</td><td>${field('viatura')}</td><td>${field('policial','aux1')}</td><td>${field('viatura')}</td><td>${field('policial','aux2')}</td><td>${field('viatura')}</td><td>${field('policial','aux3')}</td><td>${field('viatura')}</td><td>${field('policial','aux4')}</td>`;document.getElementById(id).appendChild(tr)}
+function copyTimes(btn){let tr=btn.closest('tr'),prev=tr.previousElementSibling;if(!prev)return alert('Esta é a primeira linha.');let a=prev.querySelectorAll('input[type=time]'),b=tr.querySelectorAll('input[type=time]');if(a.length>=2&&b.length>=2){b[0].value=a[0].value;b[1].value=a[1].value}}
+function unitSelect(){return `<select class="unit-select"><option value="">Selecione</option>${UNIDADES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}
+function btlRow(label,top=true){let tr=document.createElement('tr');tr.innerHTML=top&&label==='PPJMD'?`<td class="label">PPJMD</td><td>${unitSelect()}</td><td style="background:#eef2f5"></td><td><input class="ppjmd-phone" value="(11) 96290-5426"></td>`:top?`<td class="label">${label}</td><td>${unitSelect()}</td><td>${field('policial','encarregado')}</td><td>${phone()}</td>`:label==='SV DIA BTL'?`<td class="label">${label}</td><td style="background:#eef2f5"></td><td>${time()}</td><td>${time()}</td><td>${field('policial','encarregado')}</td><td style="background:#eef2f5"></td><td style="background:#eef2f5"></td><td>${field('policial','aux1')}</td><td>${field('policial','aux2')}</td><td>${field('policial','aux3')}</td>`:`<td class="label">${label}</td><td>${field('viatura')}</td><td>${time()}</td><td>${time()}</td><td>${field('policial','encarregado')}</td><td>${phone()}</td><td>${field('policial','motorista')}</td><td>${field('policial','aux1')}</td><td>${field('policial','aux2')}</td><td>${field('policial','aux3')}</td>`;document.getElementById(top?'btl-top':'btl-service').appendChild(tr);if(top&&label==='PPJMD')tr.querySelector('.unit-select').value='CPA-M/3'}
+function getPolice(){return getPols()}
+function getCars(){return getVias()}
+function searchDB(btn,k,role=''){document.getElementById("requestForm").hidden=true;document.getElementById("requestBtn").hidden=!(["policial","viatura"].includes(k));target=btn.previousElementSibling;type=k;encRow=role==='encarregado'?btn.closest('tr'):null;document.getElementById('q').value=target.value;document.getElementById('modal').classList.add('on');renderResults();setTimeout(()=>document.getElementById('q').focus(),20)}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+function renderResults(){let q=document.getElementById('q').value.trim().toLowerCase(),r=document.getElementById('results');if(type==='policial'){let data=getPolice().filter(x=>`${x.graduacao||''} ${x.re||''} ${x.qra||''} ${phoneOf(x)} ${x.unidadeOrigem||''}`.toLowerCase().includes(q));r.innerHTML=data.length?data.map((x,i)=>`<div class="result" onclick="pickPolice(${i})" data-json="${encodeURIComponent(JSON.stringify(x))}"><b>${esc(x.graduacao||'')} ${esc(x.qra||'')}</b><br><span class="small">RE ${esc(x.re||'')}${x.unidadeExt==='SIM'&&x.unidadeOrigem?' • '+esc(x.unidadeOrigem):''}${phoneOf(x)?' • '+esc(phoneOf(x)):''}</span></div>`).join(''):'<p class="small">Nenhum policial encontrado. Cadastre o policial na base para permitir preenchimento automático do telefone.</p>'}else if(type==='viatura'){let data=getCars().filter(x=>`${x.prefixo||''} ${x.cia||''}`.toLowerCase().includes(q));r.innerHTML=data.length?data.map(x=>`<div class="result" onclick="pickCarIndex(${getCars().indexOf(x)})"><b>${esc(x.prefixo||'')}</b><br><span class="small">${esc(x.cia||'')}</span></div>`).join(''):'<p class="small">Nenhuma viatura encontrada no banco local.</p>'}else r.innerHTML='<p class="small">Campo de texto livre.</p>'}
+function pickPolice(i){let nodes=[...document.querySelectorAll('#results .result')],el=nodes[i],x=JSON.parse(decodeURIComponent(el.dataset.json));target.value=personText(x);if(encRow){let p=encRow.querySelector('.phone');if(p)p.value=phoneOf(x)}closeModal()}
+function pickCarIndex(i){pickCar(JSON.stringify(getCars()[i]))}
+function pickCar(s){let x=JSON.parse(s);target.value=`${x.prefixo||''}${x.cia?' - '+x.cia:''}`;closeModal()}
+['SUPERIOR SOBREAVISO','SUPERVISOR REGIONAL','PPJMD'].forEach(x=>btlRow(x,true));['CFP','CFP','SV DIA BTL'].forEach(x=>btlRow(x,false));
+document.querySelectorAll('tbody[data-init]').forEach(tb=>{for(let i=0;i<+tb.dataset.init;i++)addNormal(tb.id)});showPage(pages.some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):'btl');
+</script></div><script>
+function showScreen(id){if(["paramsScreen","usersScreen"].includes(id)&&currentProfile?.perfil!=="ADMINISTRADOR")return;document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active"); if(id==="cadScreen") renderCadastros();}
+function showMapa(){showScreen("mapScreen");}
+let policeCache=[], carCache=[], currentProfile=null;
+let temporaryPol=[],temporaryVia=[];function getPols(){return [...policeCache,...temporaryPol]} function getVias(){return [...carCache,...temporaryVia]}
+function telRequired(g){return /\b(?:SGT|SUB\s*TEN|ASP|TEN|CAP|MAJ|CEL|SARGENTO|SUBTENENTE|TENENTE|CAPITÃO|MAJOR|CORONEL)\b/i.test(String(g||'').replace(/(\d)[º°]?/g,' '))}
+let editPol=null,editVia=null;
+function syncPoliceCia(ext,cia){
+ const external=ext.value==='SIM';
+ if(cia){cia.disabled=external;cia.required=!external;if(external)cia.value=''}
+ const origin=ext.id==='cadExt'?document.getElementById('cadOrigin'):ext.closest('tr')?.querySelector('[data-f=unidadeOrigem]')||ext.form?.elements.unidadeOrigem;
+ if(origin){
+   origin.disabled=!external;origin.closest('label').hidden=!external;
+   if(!external)origin.value='';
+ }
+}
+function originFor(ext,value){return ext==='SIM'?String(value||'').trim():''}
+async function addPolicial(){let g=cadGrad.value,re=cadRe.value.trim(),q=normalizeQra(cadQra.value),c=cadPolCia.value,t=cadTel.value.trim(),e=cadExt.value;if(e==='SIM')c='';if(!g||!re||!q||(e!=='SIM'&&!c))return alert("Preencha Graduação, RE, QRA e CIA (para policiais do batalhão).");if(telRequired(g)&&!t)return alert("Telefone obrigatório.");try{await saveRegistration('policial',editPol,{graduacao:g,cia:c,re,qra:q,telefone:t,unidadeExt:e,unidadeOrigem:originFor(e,document.getElementById('cadOrigin').value)});resetPol()}catch(e){alert(e.message)}}
+async function addViatura(){let c=cadCia.value,p=cadPrefixo.value.trim(),tipoRodas=document.querySelector("#cadRodas input:checked")?.value;if(!tipoRodas)return alert("Selecione 4 ou 2 rodas.");if(!p)return alert("Informe o prefixo.");try{await saveRegistration('viatura',editVia,{cia:c,prefixo:p,tipoRodas});resetVia()}catch(e){alert(e.message)}}
+function resetPol(){editPol=null;cadExt.value="NÃO";syncPoliceCia(cadExt,cadPolCia);cadPolCia.value="";cadRe.value=cadQra.value=cadTel.value="";document.getElementById("savePol").textContent="CADASTRAR POLICIAL";document.getElementById("cancelPol").hidden=true}
+function editPolice(i){if(currentProfile?.perfil!=="ADMINISTRADOR")return;let p=policeCache[i];editPol=p.id;document.getElementById("savePol").textContent="SALVAR EDIÇÃO";document.getElementById("cancelPol").hidden=false;cadGrad.value=p.graduacao;cadRe.value=p.re;cadQra.value=normalizeQra(p.qra);cadPolCia.value=p.cia||"";cadTel.value=phoneOf(p);cadExt.value=p.unidadeExt||'NÃO';syncPoliceCia(cadExt,cadPolCia);document.getElementById('cadOrigin').value=originFor(cadExt.value,p.unidadeOrigem)}
+function resetVia(){editVia=null;cadPrefixo.value="";document.querySelectorAll("#cadRodas input").forEach(x=>x.checked=false);document.getElementById("saveVia").textContent="CADASTRAR VIATURA";document.getElementById("cancelVia").hidden=true}
+function editCar(i){if(currentProfile?.perfil!=="ADMINISTRADOR")return;let p=carCache[i];editVia=p.id;document.getElementById("saveVia").textContent="SALVAR EDIÇÃO";document.getElementById("cancelVia").hidden=false;cadCia.value=p.cia;cadPrefixo.value=p.prefixo;document.querySelectorAll("#cadRodas input").forEach(x=>x.checked=x.value===p.tipoRodas)}
+async function delPol(i){if(confirm('Excluir policial?'))try{await cloudDelete('policiais',policeCache[i].id)}catch(e){alert(e.message)}}
+async function delVia(i){if(confirm('Excluir viatura?'))try{await cloudDelete('viaturas',carCache[i].id)}catch(e){alert(e.message)}}
+const columnFilters=new Map();
+function foldTerm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function normalizedCell(value,label){
+ let text=foldTerm(value);
+ if(['re','telefone'].includes(label))return text.replace(/[\s+().-]/g,'');
+ return text;
+}
+function cellFilterValue(cell){
+ const check=cell.querySelector('input[type=checkbox]');
+ if(check)return check.checked?'SIM':'NÃO';
+ return cell.querySelector('.modal-order span')?.textContent??cell.textContent;
+}
+function passesFilter(value,term,label,exact){
+ const key=normalizedCell(term,label);
+ if(!key)return true;
+ const text=normalizedCell(value,label);
+ return exact?text===key:text.includes(key);
+}
+function applyColumns(id){
+ const entry=columnFilters.get(id);
+ if(!entry)return;
+ const {body,filters,output,clear}=entry;
+ const used=filters.filter(f=>f.input.value.trim());
+ filters.forEach(f=>f.input.classList.toggle('filter-used',!!f.input.value.trim()));
+ let visible=0;
+ for(const row of body.rows){
+   row.hidden=!used.every(f=>passesFilter(cellFilterValue(row.cells[f.i]),f.input.value,f.label,f.exact));
+   if(!row.hidden)visible++;
+ }
+ const n=body.rows.length;
+ if(['pendingRows','myTemporary'].includes(id)){
+   body.closest('.record-scroll').hidden=n===0;
+   clear.hidden=n===0;
+ }
+ clear.disabled=!used.length;
+ output.textContent=n===0?'Nenhum registro.':used.length?visible+' de '+n+' registros':n+(n===1?' registro':' registros');
+ if(id==='modCatalogRows'){
+   const msg='Limpe os filtros para reorganizar as modalidades.';
+   body.dataset.filtered=used.length?'yes':'no';
+   if(used.length)output.textContent+=' · '+msg;
+   body.querySelectorAll('[data-modal-move]').forEach(btn=>{
+     btn.title=used.length?msg:btn.dataset.modalMove==='up'?'Subir':'Descer';
+   });
+   window.redrawOrderButtons?.();
+ }
+}
+function attachColumnFilters(id,columns={}){
+ const body=document.getElementById(id),table=body.closest('table'),head=table.tHead;
+ let wrap=table.parentElement;
+ if(!wrap.classList.contains('modal-catalog-table')){
+   wrap=document.createElement('div');table.before(wrap);wrap.append(table);
+ }
+ wrap.classList.add('record-scroll');
+ const bar=document.createElement('div');bar.className='filter-tools';
+ const output=document.createElement('output'),clear=document.createElement('button');
+ output.setAttribute('aria-live','polite');clear.type='button';clear.textContent='Limpar filtros';
+ bar.append(output,clear);wrap.before(bar);
+ const tr=head.insertRow();tr.className='filters';
+ const filters=[];
+ for(const [i,h] of [...head.rows[0].cells].entries()){
+   const th=document.createElement('th');tr.append(th);
+   const title=h.textContent.trim(),label=foldTerm(title);
+   if(!title||['acao','acoes'].includes(label))continue;
+   const options=columns[i];
+   const input=document.createElement(options?'select':'input');
+   if(options){
+     input.add(new Option('Todos',''));options.forEach(opt=>input.add(new Option(opt,opt)));
+     th.classList.add('filter-check');
+   }else{input.type='search';input.placeholder='Filtrar';input.autocomplete='off'}
+   input.setAttribute('aria-label','Filtrar por '+title);
+   input.addEventListener(options?'change':'input',()=>applyColumns(id));th.append(input);
+   filters.push({i,label,input,exact:!!options||label==='ordem'});
+ }
+ clear.onclick=()=>{for(const f of filters)f.input.value='';applyColumns(id)};
+ columnFilters.set(id,{body,filters,clear,output});
+ applyColumns(id);
+}
+function resetColumnFilters(){for(const entry of columnFilters.values())entry.clear.onclick()}
+const yesNo=['SIM','NÃO'],filterCias=['EM','1ª','2ª','3ª','FT'],wheelTypes=['2 RODAS','4 RODAS','NÃO INFORMADO'];
+const rankOptions=[...document.getElementById('cadGrad').options].map(o=>o.value).filter(Boolean);
+const reviewColumns={0:['Policial','Viatura'],1:filterCias,2:rankOptions,6:yesNo,9:wheelTypes};
+attachColumnFilters('polBody',{0:rankOptions,1:[...filterCias,'Externa','Não informada'],5:yesNo});
+attachColumnFilters('viaBody',{0:filterCias,2:wheelTypes});
+attachColumnFilters('modCatalogRows',{3:yesNo,4:yesNo,5:yesNo,6:yesNo,7:yesNo});
+attachColumnFilters('unitCatalogRows');
+attachColumnFilters('pendingRows',reviewColumns);
+attachColumnFilters('myTemporary',reviewColumns);
+attachColumnFilters('userRows',{2:['ADMINISTRADOR','OPERADOR'],3:yesNo});
+function dataCells(values){return values.map(v=>`<td>${esc(v??'')}</td>`).join('')}
+function reviewRow(kind,d,i){
+ const isPolice=kind==='policial';
+ const details=[isPolice?'Policial':'Viatura',d.cia,d.graduacao,d.re,d.qra,phoneOf(d),d.unidadeExt,d.unidadeOrigem,d.prefixo,isPolice?'':d.tipoRodas?d.tipoRodas+' RODAS':'NÃO INFORMADO'];
+ const actions=i===undefined?'':`<td><button type="button" onclick="reviewRequest(${i},true)">Aprovar</button> <button type="button" class="danger" onclick="reviewRequest(${i},false)">Recusar</button></td>`;
+ return '<tr>'+dataCells(details)+actions+'</tr>';
+}
+function renderCadastros(){
+ const adm=currentProfile?.perfil==='ADMINISTRADOR';
+ document.getElementById('cadNotice').textContent=adm?'Cadastros definitivos e validação de solicitações.':'Novos registros aguardam aprovação, mas podem ser usados imediatamente no mapa.';
+ document.getElementById('myTemporary').innerHTML=temporaryPol.map(p=>reviewRow('policial',p)).join('')+temporaryVia.map(v=>reviewRow('viatura',v)).join('');
+ document.getElementById('polBody').innerHTML=policeCache.map((p,i)=>`<tr>${dataCells([p.graduacao,p.unidadeExt==='SIM'?'Externa':p.cia||'Não informada',p.re,p.qra,phoneOf(p),p.unidadeExt||'NÃO',originFor(p.unidadeExt,p.unidadeOrigem)])}<td>${adm?`<button type="button" onclick="editPolice(${i})">Editar</button> <button type="button" class="danger" onclick="delPol(${i})">Excluir</button>`:''}</td></tr>`).join('');
+ document.getElementById('viaBody').innerHTML=carCache.map((v,i)=>`<tr>${dataCells([v.cia,v.prefixo,v.tipoRodas?v.tipoRodas+' RODAS':'NÃO INFORMADO'])}<td>${adm?`<button type="button" onclick="editCar(${i})">Editar</button> <button type="button" class="danger" onclick="delVia(${i})">Excluir</button>`:''}</td></tr>`).join('');
+ ['polBody','viaBody','myTemporary'].forEach(applyColumns);
+}
+function val(el){return (el?.value||"").trim()}
+function stripCar(s){return String(s||"").split(" - ")[0].trim()}
+function fmtTime(s){let m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?m[1].padStart(2,'0')+'H'+m[2]:'XXHXX'}
+const defaultTurns={A:['06:00','18:00'],B:['18:00','06:00'],C:['06:00','18:00'],D:['18:00','06:00']};
+let turns=structuredClone(defaultTurns);
+function applyTurns(){let p=document.getElementById('pelotao').value;let t=turns[p]||defaultTurns.A;document.querySelectorAll('#btl-service tr').forEach(r=>r.querySelectorAll('input[type=time]').forEach((el,i)=>el.value=t[i]));}
+function renderParams(){let admin=currentProfile?.perfil==='ADMINISTRADOR';document.getElementById('paramsRows').innerHTML=Object.keys(defaultTurns).map(p=>`<div class="config"><strong>PELOTÃO ${p}</strong><label>Inicial <input type="time" required id="turn${p}ini" value="${turns[p][0]}" ${admin?'':'disabled'}></label><label>Final <input type="time" required id="turn${p}fim" value="${turns[p][1]}" ${admin?'':'disabled'}></label></div>`).join('');document.getElementById('paramsSave').hidden=!admin;}
+document.getElementById('pelotao').addEventListener('change',applyTurns);
+const rpTurns={A:['06:00','18:30'],B:['17:30','06:00'],C:['06:00','18:30'],D:['17:30','06:00']};
+function applyRpRow(r){let mod=r.querySelector('select')?.value.trim().toUpperCase();if(!['RADIOPATRULHAMENTO','RADIOPATRULHAMENTO (STATUS 01)','CGP','COMANDO GRUPO PATRULHA','COMANDO GRUPO PATRULHA (CGP)'].includes(mod))return;let t=rpTurns[document.getElementById('pelotao').value];if(t)r.querySelectorAll('input[type=time]').forEach((el,i)=>el.value=t[i]);}
+function applyRp(id){document.querySelectorAll('#'+id+' tr').forEach(applyRpRow);}
+function applyCheckedRp(){['cia1-normal','cia2-normal','cia3-normal'].forEach(applyRp);}
+function noVehicleMode(name){
+ const normalized=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+ return /^(?:SERVICO (?:DE |DO )?DIA|SV (?:DE )?DIA|RESERVA DE ARMAS?)(?:\s*\([^)]*\))?$/.test(normalized);
+}
+let pausedAssignments=new WeakMap(),driverlessModes=new Set();
+function driverBlocked(name){return noVehicleMode(name)||driverlessModes.has(personKey(name))}
+function fixedModality(row){
+ const key=row.parentElement?.id;
+ if(key==='ft-normal')return 'FT';
+ if(key==='ft-ra')return 'FT RA';
+ if(key==='btl-service'&&row.cells[0]?.textContent.trim()==='CFP')return 'CFP';
+ return '';
+}
+function syncModality(row,remember=false){
+ const mode=row.querySelector('td:first-child select')?.value||fixedModality(row);
+ for(const input of row.querySelectorAll('input[data-kind="viatura"],input[data-role="motorista"]')){
+   const disabled=input.dataset.role==='motorista'?driverBlocked(mode):noVehicleMode(mode);
+   if(disabled){
+     if(remember&&!input.disabled&&input.value)pausedAssignments.set(input,input.value);
+     input.value='';
+   }else if(input.disabled){
+     if(remember&&pausedAssignments.has(input))input.value=pausedAssignments.get(input);
+     pausedAssignments.delete(input);
+   }
+   input.disabled=disabled;
+   const button=input.closest('.field').querySelector('button');
+   button.disabled=disabled;
+   input.closest('.field').title=disabled?'Indisponível para esta modalidade':'';
+ }
+}
+document.getElementById('pages').addEventListener('input',e=>{
+ if(!e.target.matches('input[data-role="encarregado"]'))return;
+ const field=e.target.closest('tr')?.querySelector('.phone');
+ if(field)field.value=phoneOf(findPolice(e.target.value));
+});
+function refreshModeLocks(){
+ document.querySelectorAll('#pages tbody[data-init] tr,#ft-normal tr,#ft-ra tr,#btl-service tr').forEach(r=>syncModality(r));
+}
+document.getElementById('pages').addEventListener('change',e=>{
+ let el=e.target;
+ if(!el.matches('tbody[data-init] td:first-child select'))return;
+ let row=el.closest('tr');
+ syncModality(row,true);
+ if(/^cia[123]-normal$/.test(row.parentElement.id))applyRpRow(row);
+});
+document.getElementById('pelotao').addEventListener('change',applyCheckedRp);
+
+applyTurns();
+function fmtDate(v){if(!v)return "";let [y,m,d]=v.split("-");return `${d}/${m}/${y}`}
+function phoneOf(p){return String(p?.telefone||p?.fone||p?.tel||'').trim()}
+function personText(p){return [p.graduacao||p.grad,p.re,p.qra].filter(Boolean).join(' ').trim()}
+function personKey(value){return String(value||'').trim().replace(/\s+/g,' ').toUpperCase()}
+let historicalPhones=new Map();
+function findPolice(display){
+ const key=personKey(display);
+ if(!key)return null;
+ const people=getPols();
+ const exact=people.find(p=>personKey(personText(p))===key);
+ if(exact)return exact;
+ const match=key.match(/(?:^|\s)(\d{6}-?\d)(?=\s|$)/);
+ if(!match)return null;
+ const same=people.filter(p=>String(p.re||'').replace(/\D/g,'')===match[1].replace('-',''));
+ return same.length===1?same[0]:null;
+}
+function saveMapPhones(){
+ const numbers=new Map();
+ if(resConfig.phones)for(const el of document.querySelectorAll('#pages input[data-kind=policial]:enabled')){
+   const key=personKey(el.value);
+   if(!key)continue;
+   const p=findPolice(el.value),tel=phoneOf(p)||historicalPhones.get(key);
+   if(tel&&telRequired(p?.graduacao||p?.grad||key.split(/\s+\d{6}-?\d/)[0]))numbers.set(key,tel);
+ }
+ return [...numbers].map(([person,phone])=>({person,phone}));
+}
+function policeLine(display,includePhone=false,savedPhone=''){
+ const p=findPolice(display),key=personKey(display);
+ if(!key)return '';
+ const g=p?.graduacao||p?.grad||'',re=p?.re||'',q=p?.qra||'';
+ let base=p?[g.replace(/\s+PM$/i,''),'PM',resConfig.re?re:'',q].filter(Boolean).join(' '):String(display).trim();
+ const eligible=telRequired(g||key.split(/\s+\d{6}-?\d/)[0]);
+ const tel=phoneOf(p)||historicalPhones.get(key)||savedPhone;
+ if(resConfig.phones&&(eligible||includePhone)&&tel&&!/\bTEL\s*:/i.test(base))base+=' TEL: '+tel;
+ return base;
+}
+function category(display){let p=findPolice(display);let g=(p?.graduacao||p?.grad||String(display||'')).toUpperCase();if(/SUB\s*TEN|SGT/.test(g))return 'sgt';if(/CEL|MAJ|CAP|TEN|ASP/.test(g))return 'of';if(/CB|SD/.test(g))return 'cb';return ''}
+function nonemptyRow(r){return [...r.querySelectorAll('input,select')].some(x=>val(x)&&!['RPM','ROCAM'].includes(val(x)))}
+function countPeople(displays){let c={of:0,sgt:0,cb:0,total:0};displays.filter(Boolean).forEach(d=>{let k=category(d);if(k){c[k]++;c.total++}});return c}
+function normalRows(key){
+ if(key!=='ft')return [...document.querySelectorAll(`#${key}-normal tr`)].filter(nonemptyRow);
+ const general=[...document.querySelectorAll('#ft-general tr')].filter(nonemptyRow);
+ const dedicated=[...document.querySelectorAll('#ft-normal tr,#ft-ra tr')].filter(r=>[...r.querySelectorAll('input:not([type=time])')].some(x=>val(x)));
+ return [...general,...dedicated];
+}
+function motoRows(key){return [...document.querySelectorAll(`#${key}-moto .rpm-team`)].filter(r=>[...r.querySelectorAll(key==='ft'?'input:not([type=checkbox]):not([type=time])':'input:not([type=checkbox])')].some(x=>val(x)));}
+function normalData(r){let c=r.children,id=r.parentElement.id;if(id==='ft-normal'||id==='ft-ra'){let [ini,fim]=ftRowHours(r,id);return {mod:id==='ft-ra'?'FT RA':'FT',obs:val(c[1].querySelector('.ft-obs')),car:stripCar(val(c[2].querySelector('input'))),ini,fim,enc:val(c[3].querySelector('input')),tel:val(c[4].querySelector('input')),mot:driverBlocked(fixedModality(r))?'':val(c[5].querySelector('input')),a1:val(c[6].querySelector('input')),a2:val(c[7].querySelector('input'))}}
+ const mod=val(c[0].querySelector('select')),blocked=noVehicleMode(mod);
+ return {mod,obs:val(c[1].querySelector('input')),car:blocked?'':stripCar(val(c[2].querySelector('input'))),ini:val(c[3].querySelector('input[type=time]')),fim:val(c[4].querySelector('input[type=time]')),enc:val(c[5].querySelector('input')),tel:val(c[6].querySelector('input')),mot:driverBlocked(mod)?'':val(c[7].querySelector('input')),a1:val(c[8].querySelector('input')),a2:val(c[9].querySelector('input'))}}
+function motoData(r){if(r.classList.contains('rpm-team')){let rocam=r.parentElement.id==='ft-moto',t=r.querySelectorAll('input[type=time]'),hours=rocam?ftRowHours(r,'ft-moto'):[val(t[0]),val(t[1])],rows=[...r.querySelectorAll('tbody tr')],pairs=rows.map(x=>[stripCar(val(x.querySelector('[data-kind=viatura]'))),val(x.querySelector('[data-kind=policial]')),x.querySelector('.rpm-enc').checked]);pairs.sort((a,b)=>Number(b[2])-Number(a[2]));return {label:rocam?'ROCAM':'RPM',team:r.querySelector('h3').firstChild.textContent,obs:val(r.querySelector('.rpm-obs')),ini:hours[0],fim:hours[1],pairs}}let c=r.children;return {label:val(c[0].querySelector('input')),obs:val(c[1].querySelector('input')),ini:val(c[2].querySelector('input[type=time]')),fim:val(c[3].querySelector('input[type=time]')),pairs:[[stripCar(val(c[4].querySelector('input'))),val(c[5].querySelector('input'))],[stripCar(val(c[6].querySelector('input'))),val(c[7].querySelector('input'))],[stripCar(val(c[8].querySelector('input'))),val(c[9].querySelector('input'))],[stripCar(val(c[10].querySelector('input'))),val(c[11].querySelector('input'))],[stripCar(val(c[12].querySelector('input'))),val(c[13].querySelector('input'))]]}}
+function totalsBlock(label,key){let nr=normalRows(key).map(normalData),mr=motoRows(key).map(motoData),people=[];nr.forEach(x=>people.push(x.enc,x.mot,x.a1,x.a2));mr.forEach(x=>x.pairs.forEach(p=>people.push(p[1])));let c=countPeople(people),cars=[...new Set([...nr.map(x=>x.car),...mr.flatMap(x=>x.pairs.map(p=>p[0]))].filter(Boolean).map(x=>x.trim().toUpperCase()))],types=cars.map(x=>getCars().find(v=>stripCar(v.prefixo).trim().toUpperCase()===x)?.tipoRodas),v4=types.filter(x=>x==='4').length,v2=types.filter(x=>x==='2').length,unknown=cars.length-v4-v2;return [`*TOTAL DA ${label}*`,`OFICIAIS: ${String(c.of).padStart(2,'0')}`,`SUBTEN/SGT: ${String(c.sgt).padStart(2,'0')}`,`CB/SD: ${String(c.cb).padStart(2,'0')}`,`EFETIVO TOTAL: ${String(c.total).padStart(2,'0')}`,`VIATURAS 04 RODAS: ${String(v4).padStart(2,'0')}`,`VIATURAS 02 RODAS: ${String(v2).padStart(2,'0')}`,...(unknown?[`VIATURAS SEM TIPO: ${String(unknown).padStart(2,'0')}`]:[]),`VIATURAS TOTAL: ${String(cars.length).padStart(2,'0')}`]}
+function companyBlock(title,key,motoLabel='RPM'){
+ const platoon=key==='ft'?val(document.getElementById('ft-platoon')):'PEL '+val(document.getElementById('pelotao'));
+ let out=[`*${title}${resConfig.pel&&platoon?' - '+platoon:''}*`,''];
+ for(const x of normalRows(key).map(normalData)){
+   const header=[window.resenhaModalidade?.(x.mod)||x.mod,x.car,x.obs].filter(Boolean).join(' ');
+   if(header)out.push(`*${header}*`);
+   if(x.ini||x.fim)out.push(`${fmtTime(x.ini)} ÀS ${fmtTime(x.fim)}`);
+   if(x.enc)out.push(policeLine(x.enc,key==='ft',x.tel));
+   for(const person of [x.mot,x.a1,x.a2])if(person)out.push(policeLine(person));
+   out.push('');
+ }
+ for(const x of motoRows(key).map(motoData)){
+   out.push(`*${window.resenhaModalidade?.(motoLabel)||motoLabel}${x.team?' - '+x.team:''}${x.obs?' '+x.obs:''}*`);
+   if(x.ini||x.fim)out.push(`${fmtTime(x.ini)} ÀS ${fmtTime(x.fim)}`);
+   for(const [car,person] of x.pairs){
+     if(car||person)out.push([car?`*${car}*`:'',policeLine(person)].filter(Boolean).join(': '));
+   }
+   out.push('');
+ }
+ if(resConfig.totals)out.push(...totalsBlock(({cia1:'1ª CIA',cia2:'2ª CIA',cia3:'3ª CIA',ft:'FT'})[key],key),'');
+ return out;
+}
+function formatCommandPhone(value){
+ const raw=String(value||'').trim().replace(/^(?:PPJMD\s+)?TEL\s*:\s*/i,'').trim();
+ const digits=raw.replace(/\D/g,'');
+ if(/^[\d()\s.-]+$/.test(raw)&&/^\d{10,11}$/.test(digits)){
+   return '('+digits.slice(0,2)+') '+digits.slice(2,-4)+'-'+digits.slice(-4);
+ }
+ return raw;
+}
+function commandLines(row){
+ const label=row.cells[0].textContent.trim(),ppjmd=label==='PPJMD';
+ const unit=val(row.querySelector('.unit-select')).replace(/^\((.*)\)$/,'$1').trim();
+ const enc=ppjmd?'':val(row.querySelector('[data-role="encarregado"]'));
+ const p=enc?findPolice(enc):null;
+ const name=enc.replace(/\s+TEL\s*:\s*.*$/i,'').trim();
+ const inline=enc.match(/\s+TEL\s*:\s*(.+)$/i)?.[1];
+ const saved=val(row.querySelector(ppjmd?'.ppjmd-phone':'.phone'));
+ const phone=ppjmd?saved:phoneOf(p)||historicalPhones.get(personKey(enc))||saved||inline;
+ const tel=resConfig.phones?formatCommandPhone(phone):'';
+ let person='';
+ if(enc){
+   const rank=String(p?.graduacao||p?.grad||'').trim().replace(/\s+PM$/i,'');
+   const re=String(p?.re||'').trim().replace(/^(\d{6})(\d)$/,'$1-$2');
+   if(p)person=[rank,rank?'PM':'',resConfig.re?re:'',p.qra].filter(Boolean).join(' ');
+   else{
+     person=name.replace(/^((?:TEN\s+CEL|CEL|MAJ|CAP|[12]º\s+TEN|ASP\s+OF|SUB\s*TEN|[123]º\s+SGT|CB|SD))\s+(?=\d{6}-?\d\b)/i,'$1 PM ');
+     person=person.replace(/\b(\d{6})-?(\d)\b/,resConfig.re?'$1-$2':'').replace(/\s+/g,' ').trim();
+   }
+ }
+ const identity=[person,unit?'('+unit+')':''].filter(Boolean).join(' ');
+ if(!identity&&!tel)return [];
+ return ['*'+label+'*',...(identity?[identity]:[]),...(tel?['TEL: '+tel]:[]),''];
+}
+function battalionBlock(){
+ const out=[];
+ for(const row of document.querySelectorAll('#btl-top tr'))out.push(...commandLines(row));
+ [...document.querySelectorAll('#btl-service tr')].forEach(r=>{if(![...r.querySelectorAll('input:not([type=time]),select')].some(x=>val(x)))return;let c=r.children,label=c[0].textContent.trim(),car=stripCar(val(c[1].querySelector('input'))),ini=val(c[2].querySelector('input[type=time]')),fim=val(c[3].querySelector('input[type=time]')),enc=val(c[4].querySelector('input')),mot=driverBlocked(fixedModality(r))?'':val(c[6].querySelector('input')),a1=val(c[7].querySelector('input')),a2=val(c[8].querySelector('input')),a3=val(c[9].querySelector('input'));out.push(`*${label}${car?' '+car:''}*`);if(ini||fim)out.push(`${fmtTime(ini)} ÀS ${fmtTime(fim)}`);if(enc)out.push(policeLine(enc,label==='CFP',val(r.querySelector('.phone'))));[mot,a1,a2,a3].filter(Boolean).forEach(p=>out.push(policeLine(p)));out.push('')});if(resConfig.phones&&resConfig.phone)out.push('TEL: '+resConfig.phone,'');return out}
+const resDefaults={"title": "MAPA FORÇA", "unit": "18º BPM/M - ‘’2º SGT JORGE INÁCIO DE PAIVA’’", "phone": "(11) 3977- 4300", "cia1": "1ª COMPANHIA PM", "cia2": "2ª COMPANHIA PM", "cia3": "3ª COMPANHIA PM", "ft": "FORÇA TÁTICA", "separator": "------------------------------------------------------------", "footer": "", "date": true, "totals": true, "re": true, "phones": true, "bold": true, "pel": true}; let resConfig={...resDefaults};
+function renderResParams(data=resConfig){let admin=currentProfile?.perfil==='ADMINISTRADOR';for(let [k,v] of Object.entries(data)){let e=document.getElementById("rp_"+k);if(typeof v==="boolean")e.checked=v;else e.value=v;e.disabled=!admin;}document.getElementById("resParamsSave").disabled=!admin;document.getElementById("resParamsReset").disabled=!admin;}
+function readResParams(){return Object.fromEntries(Object.entries(resDefaults).map(([k,v])=>{let e=document.getElementById("rp_"+k);return [k,typeof v==="boolean"?e.checked:e.value.trim()]}))}
+function previewResParams(){let old=resConfig;try{resConfig=readResParams();document.getElementById("resPreview").value=buildResenha()}finally{resConfig=old}}
+function generateResenha(){for(let r of document.querySelectorAll('#pages tbody tr, #pages .rpm-team, #page-ft .ft-config')){let t=[...r.querySelectorAll('input[type=time]')];if(t.length===2&&Boolean(t[0].value)!==Boolean(t[1].value)){alert('Preencha os dois horários da linha antes de gerar a resenha.');return;}}document.getElementById('resText').value=buildResenha();showScreen('resScreen')}
+function buildResenha(){let c=resConfig,date=fmtDate(val(document.getElementById('mapDate'))),out=[`*${c.title}*`,...(c.date?[`*${date||'[DATA DD/MM/AAAA]'}*`]:[]),`*${c.unit}*`,'',...battalionBlock()];for(let key of ['cia1','cia2','cia3','ft'])out.push(c.separator,'',...companyBlock(c[key],key,key==='ft'?'ROCAM':'RPM'));if(c.footer)out.push('',c.footer);let text=out.join('\n').replace(/\n{3,}/g,'\n\n');return c.bold?text:text.replace(/\*/g,'')}
+
+
+function updatePagePreview(){
+ const page=document.querySelector('#pages .page.active');if(!page||!document.getElementById('mapScreen').classList.contains('active'))return;
+ const key=page.id.slice(5),area=page.querySelector('.partial-text');if(!area)return;
+ let out=key==='btl'?[`*${resConfig.title}*`,...(resConfig.date?[`*${fmtDate(val(document.getElementById('mapDate')))||'[DATA DD/MM/AAAA]'}*`]:[]),`*${resConfig.unit}*`,'',...battalionBlock()]:['cia1','cia2','cia3','ft'].includes(key)?companyBlock(resConfig[key],key,key==='ft'?'ROCAM':'RPM'):[];
+ let value=out.join('\n').replace(/\n{3,}/g,'\n\n').trim();if(!resConfig.bold)value=value.replace(/\*/g,'');if(area.value!==value)area.value=value;
+ page.querySelector('.partial-copy').disabled=!value;
+}
+for(const [key,name] of pages){const page=document.getElementById('page-'+key),section=document.createElement('section');section.style.cssText='margin-top:24px;padding:16px;border:1px solid #aab6c4;border-radius:8px;background:#fff';section.innerHTML=`<h2>PRÉVIA DA RESENHA — ${esc(name)}</h2><textarea class="partial-text" readonly rows="12" style="width:100%;box-sizing:border-box;font-family:monospace;resize:vertical" placeholder="${['dejem','delegada'].includes(key)?'Aguardando definição da estrutura operacional.':'Preencha os campos para visualizar a resenha.'}"></textarea><button type="button" class="appbtn primary partial-copy" disabled>COPIAR RESENHA PARCIAL</button> <span class="partial-status" aria-live="polite"></span>`;page.appendChild(section);section.querySelector('button').addEventListener('click',async()=>{updatePagePreview();const area=section.querySelector('textarea'),status=section.querySelector('.partial-status');try{await navigator.clipboard.writeText(area.value);status.textContent='Resenha copiada.'}catch(e){area.focus();area.select();status.textContent='Texto selecionado. Use Ctrl+C para copiar.'}})}
+// Atualiza também valores preenchidos por pesquisa, parâmetros e Firebase.
+setInterval(updatePagePreview,350);
+document.getElementById('mapScreen').addEventListener('input',updatePagePreview);
+document.getElementById('mapScreen').addEventListener('change',updatePagePreview);
+
+(function(){let d=document.getElementById('mapDate');if(d&&!d.value){let x=new Date(),m=String(x.getMonth()+1).padStart(2,'0'),day=String(x.getDate()).padStart(2,'0');d.value=`${x.getFullYear()}-${m}-${day}`}})();
+renderCadastros();
+</script></div><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,browserSessionPersistence,setPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,collection,doc,onSnapshot,getDocs,addDoc,updateDoc,deleteDoc,setDoc,serverTimestamp,runTransaction,writeBatch} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
+const app=initializeApp({apiKey:"AIzaSyAPAX2Jw8dqKaXYu5DCttSac2IZ28Gutr8",authDomain:"mapaforca-43e2d.firebaseapp.com",projectId:"mapaforca-43e2d",storageBucket:"mapaforca-43e2d.firebasestorage.app",messagingSenderId:"647210855539",appId:"1:647210855539:web:6fc0f5e06666ab6a964e06"});
+const auth=getAuth(app),db=getFirestore(app),fn=getFunctions(app,'us-central1'),$=id=>document.getElementById(id),msg=t=>$('status').textContent=t;
+function loginMode(){let manual=$('manualLogin').checked;$('manualLoginLabel').hidden=!manual;$('loginUser').disabled=!manual;$('loginUser').required=manual;$('loginSelect').disabled=manual;$('loginSelect').required=!manual;}
+$('manualLogin').onchange=loginMode;loginMode();
+async function loadLoginList(){try{let snap=await getDocs(collection(db,'login_publico'));let names=snap.docs.map(d=>d.id).filter(v=>/^[a-z0-9._-]{2,40}$/.test(v)).sort((a,b)=>a.localeCompare(b));let sel=$('loginSelect'),old=sel.value;sel.replaceChildren(new Option('Selecione o usuário',''),...names.map(v=>new Option(v.toUpperCase(),v)));if(names.includes(old))sel.value=old;if(!names.length){$('manualLogin').checked=true;loginMode();}}catch(e){$('loginSelect').replaceChildren(new Option('Lista indisponível',''));$('manualLogin').checked=true;loginMode();}}
+loadLoginList();
+const email=()=>{let u=($('manualLogin').checked?$('loginUser').value:$('loginSelect').value).trim().toLowerCase();if(!/^[a-z0-9._-]{2,40}$/.test(u))throw Error('Informe o usuário sem domínio.');return u+'@servicodedia18bpmm.com.br'};
+$('loginForm').onsubmit=async e=>{e.preventDefault();try{await setPersistence(auth,browserSessionPersistence);await signInWithEmailAndPassword(auth,email(),$('loginPass').value);$('loginPass').value=''}catch(e){msg('Falha no login: '+e.code)}};
+$('forgot').onclick=async()=>{try{await sendPasswordResetEmail(auth,email());msg('Se a conta existir, verifique o e-mail cadastrado.')}catch(e){msg('Não foi possível solicitar recuperação.')}};
+window.logoutApp=()=>signOut(auth);let subs=[],profileSub=null,epoch=0,users=[];
+
+let histRecords=[],histId=null,histVersion=0,histBusy=false;
+const histKeys=['cia1','cia2','cia3'];
+const controls=root=>[...root.querySelectorAll('input,select')].filter(e=>!e.classList.contains('rp-flag'));
+const commonControls=()=>controls($('pages')).filter(e=>!e.closest('#page-ft'));
+const ftIds=['ft-normal','ft-ra','ft-moto'];
+function ownFtFields(row){return row.classList.contains('rpm-team')?[row.querySelector('.rpm-obs')]:[row.querySelector('.ft-obs'),...row.querySelectorAll('input[data-kind],input.phone')]}
+function captureFt(){return Object.fromEntries(ftIds.map(id=>[id,{hours:ftSharedHours(id),teams:[...$(id).children].map(row=>({values:ownFtFields(row).map(e=>e.disabled?'':e.value),...(row.querySelector('.ft-legacy-hours')?{individual:ftRowHours(row,id)}:{}),...(id==='ft-moto'?{pairs:[...row.querySelectorAll('tbody tr')].map(r=>({car:r.querySelector('[data-kind=viatura]').value,police:r.querySelector('[data-kind=policial]').value,enc:r.querySelector('.rpm-enc').checked}))}:{})}))}]))}
+function captureGeneralFt(){
+ return {pel:$('ft-platoon').value,rows:[...$('ft-general').rows].map(row=>({values:controls(row).map(el=>el.disabled?'':el.value)}))};
+}
+function validGeneralFt(data){
+ return data&&['','1º PELOTÃO','2º PELOTÃO'].includes(data.pel)&&Array.isArray(data.rows)&&data.rows.length<=500&&data.rows.every(r=>r&&Array.isArray(r.values)&&r.values.length===10&&r.values.every(v=>typeof v==='string'));
+}
+function resetGeneralFt(count=3){
+ $('ft-platoon').value='';
+ $('ft-general').replaceChildren();
+ for(let i=0;i<count;i++)addNormal('ft-general');
+}
+function restoreGeneralFt(data){
+ if(!data){resetGeneralFt();return}
+ resetGeneralFt(Math.max(3,data.rows.length));
+ $('ft-platoon').value=data.pel;
+ data.rows.forEach((item,i)=>{
+   const row=$('ft-general').rows[i];
+   controls(row).forEach((el,k)=>{
+     const value=item.values[k];
+     if(el.tagName==='SELECT'&&value&&![...el.options].some(o=>o.value===value))el.add(new Option(value+' (registro anterior)',value));
+     el.value=value;
+   });
+ });
+}
+function captureHistory(){return {schema:1,layout:'ft-v2',contactPhones:saveMapPhones(),ftGeneral:captureGeneralFt(),date:$('mapDate').value,pel:$('pelotao').value,normal:Object.fromEntries(histKeys.map(k=>[k,$(k+'-normal').children.length])),rpm:Object.fromEntries(histKeys.map(k=>[k,[...$(k+'-moto').children].map(c=>c.querySelector('tbody').children.length)])),fields:commonControls().map(e=>e.type==='checkbox'?e.checked:e.disabled?'':e.value),ft:captureFt(),text:buildResenha()};}
+function setCountOption(select,n){if(![...select.options].some(o=>o.value===String(n)))select.add(new Option(String(n),String(n)));select.value=String(n)}
+function clearFt(){for(const id of ftIds){$(id).replaceChildren();$(id+'-ini').value=$(id+'-fim').value='';$(id+'-count').value='0';}}
+function validFt(data){return data&&ftIds.every(id=>{let g=data[id];return g&&Array.isArray(g.hours)&&g.hours.length===2&&g.hours.every(v=>typeof v==='string')&&Array.isArray(g.teams)&&g.teams.length<=500&&g.teams.every(t=>t&&Array.isArray(t.values)&&t.values.length===(id==='ft-moto'?1:7)&&t.values.every(v=>typeof v==='string')&&(!t.individual||Array.isArray(t.individual)&&t.individual.length===2&&t.individual.every(v=>typeof v==='string'))&&(id!=='ft-moto'||Array.isArray(t.pairs)&&t.pairs.length<=20&&t.pairs.every(p=>p&&typeof p.car==='string'&&typeof p.police==='string'&&typeof p.enc==='boolean')))});}
+function restoreFt(data){clearFt();for(const id of ftIds){let g=data[id];$(id+'-ini').value=g.hours[0];$(id+'-fim').value=g.hours[1];setCountOption($(id+'-count'),g.teams.length);if(id==='ft-moto')rpmResize(id,g.teams.length);else resizeFt(id,g.teams.length);[...$(id).children].forEach((row,i)=>{let t=g.teams[i];ownFtFields(row).forEach((e,k)=>e.value=t.values[k]);if(t.individual)setFtLegacyHours(row,...t.individual);if(id==='ft-moto'){row.querySelector('tbody').replaceChildren();rpmPeople(row,t.pairs.length);setCountOption(row.querySelector('.rpm-count'),t.pairs.length);[...row.querySelectorAll('tbody tr')].forEach((r,j)=>{let p=t.pairs[j];r.querySelector('[data-kind=viatura]').value=p.car;r.querySelector('[data-kind=policial]').value=p.police;r.querySelector('.rpm-enc').checked=p.enc;});}});}}
+function migrateOldFt(fields,n,m){let groups=Object.fromEntries(ftIds.map(id=>[id,{hours:['',''],teams:[]}]));let txt=v=>typeof v==='string'?v:'';let add=(id,t,h)=>{let g=groups[id];if(!g.teams.length)g.hours=h;else if(h.some((v,i)=>v!==g.hours[i]))t.individual=h;g.teams.push(t)};for(let i=0;i<n;i++){let r=fields.slice(i*10,i*10+10).map(txt);if(!r.some(Boolean))continue;let mod=r[0],ra=/\bRA\b/i.test(mod),id=ra?'ft-ra':'ft-normal',expected=ra?'FT RA':'FT',obs=[mod&&mod!==expected?'MODALIDADE ANTERIOR: '+mod:'',r[1]].filter(Boolean).join(' — ');add(id,{values:[obs,r[2],r[5],r[6],r[7],r[8],r[9]]},[r[3],r[4]])}for(let i=0;i<m;i++){let r=fields.slice(n*10+i*14,n*10+i*14+14).map(txt);if(!r.slice(1).some(Boolean))continue;let pairs=[];for(let j=4;j<14;j+=2)if(r[j]||r[j+1])pairs.push({car:r[j],police:r[j+1],enc:j===4});add('ft-moto',{values:[r[1]],pairs},[r[2],r[3]])}return groups}
+function restoreHistory(d){if(d.schema!==1||!Array.isArray(d.fields)||!['A','B','C','D'].includes(d.pel))throw Error('Formato de registro incompatível.');for(const k of histKeys){let n=d.normal?.[k];if(!Number.isInteger(n)||n<0||n>500)throw Error('Quantidade de linhas inválida.');let a=d.rpm?.[k];if(!Array.isArray(a)||a.length>20||a.some(n=>!Number.isInteger(n)||n<0||n>20))throw Error('RPM inválida.');}
+let ft=d.ft,values=d.fields;if(d.layout!=='ft-v2'){let n=d.normal?.ft,m=d.rocam;if(!Number.isInteger(n)||n<0||n>500||!Number.isInteger(m)||m<0||m>500||values.length<n*10+m*14)throw Error('Força Tática antiga inválida.');let split=values.length-n*10-m*14;ft=migrateOldFt(values.slice(split),n,m);values=values.slice(0,split);}if(!validFt(ft))throw Error('Força Tática inválida.');
+if(d.ftGeneral!==undefined&&!validGeneralFt(d.ftGeneral))throw Error('Dados de efetivo da FT inválidos.');
+for(const k of histKeys){$(k+'-normal').replaceChildren();for(let i=0;i<d.normal[k];i++)addNormal(k+'-normal');let id=k+'-moto';$(id).replaceChildren();rpmResize(id,d.rpm[k].length);$(id+'-count').value=d.rpm[k].length;[...$(id).children].forEach((c,i)=>{c.querySelector('tbody').replaceChildren();rpmPeople(c,d.rpm[k][i]);c.querySelector('.rpm-count').value=d.rpm[k][i]});}let fields=commonControls();if(fields.length!==values.length)throw Error('Estrutura de campos incompatível.');fields.forEach((e,i)=>{let v=values[i];if(e.type==='checkbox')e.checked=v===true;else{if(e.tagName==='SELECT'&&v&&!Array.from(e.options).some(o=>o.value===v))e.add(new Option(v+' (registro anterior)',v));e.value=v;}});historicalPhones=new Map((Array.isArray(d.contactPhones)?d.contactPhones:[]).filter(x=>typeof x?.person==='string'&&typeof x.phone==='string').map(x=>[personKey(x.person),x.phone]));
+restoreFt(ft);restoreGeneralFt(d.ftGeneral);pausedAssignments=new WeakMap();refreshModeLocks();
+$('mapDate').value=d.date;$('pelotao').value=d.pel;$('resText').value=buildResenha();showMapa();showPage('btl');updatePagePreview();}
+function histTime(t){return t?.toDate?.().toLocaleString('pt-BR')||'Aguardando servidor';}
+window.renderHistory=()=>{$('histRows').innerHTML=histRecords.filter(r=>!$('histFilter').value||r.date===$('histFilter').value).map(r=>`<tr><td>${esc(fmtDate(r.date))}</td><td>${esc(histTime(r.createdAt))}</td><td>${esc(r.pel)}</td><td>${esc(r.authorName)}</td><td>${esc(r.version)}</td><td><button onclick="loadHistory(${histRecords.indexOf(r)})">ABRIR</button></td></tr>`).join('');};
+window.openHistory=async()=>{if(!currentProfile)return;showScreen('historyScreen');$('histStatus').textContent='Carregando...';try{let snap=await getDocs(collection(db,'mapas_forca'));histRecords=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.schema===1&&x.snapshot).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderHistory();$('histStatus').textContent=histRecords.length+' registro(s).'}catch(e){$('histStatus').textContent='Erro: '+e.message;}};
+window.loadHistory=i=>{let r=histRecords[i];if(!r||!confirm('Abrir registro e substituir o preenchimento atual?'))return;try{restoreHistory(r.snapshot);histId=r.id;histVersion=r.version;$('histMapStatus').textContent='Registro aberto — versão '+histVersion;}catch(e){$('histStatus').textContent=e.message;}};
+window.newHistory=()=>{if(!confirm('Limpar o mapa atual e iniciar nova resenha?'))return;historicalPhones.clear();histId=null;histVersion=0;for(const k of histKeys){$(k+'-normal').replaceChildren();for(let i=0;i<10;i++)addNormal(k+'-normal');}for(const k of histKeys){$(k+'-moto').replaceChildren();$(k+'-moto-count').value=0;}clearFt();controls($('pages')).forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(!e.classList.contains('ppjmd-phone')&&!e.readOnly)e.value='';else if(e.classList.contains('phone'))e.value='';});for(const k of histKeys)$(k+'-moto-count').value='0';clearFt();resetGeneralFt();pausedAssignments=new WeakMap();$('pelotao').value='A';$('mapDate').value=new Date().toLocaleDateString('en-CA');applyTurns();$('histMapStatus').textContent='Nova resenha';showMapa();showPage('btl');};
+window.saveHistory=async(copy=false)=>{if(histBusy||!currentProfile||!auth.currentUser)return;let d=captureHistory();if(!d.date)return alert('Informe a data do serviço.');if(!confirm('Registrar esta versão da resenha?'))return;histBusy=true;try{let uid=auth.currentUser.uid,authorName=currentProfile.nome||currentProfile.usuario||uid,previous=copy?null:histId,version=previous?histVersion+1:1;let ref=await addDoc(collection(db,'mapas_forca'),{schema:1,date:d.date,pel:d.pel,snapshot:d,author:uid,authorName,createdAt:serverTimestamp(),version,previous});histId=ref.id;histVersion=version;$('histMapStatus').textContent='Resenha registrada — versão '+version;alert('Resenha registrada com sucesso.');}catch(e){$('histMapStatus').textContent='Erro: '+e.message;alert(e.message)}finally{histBusy=false}};
+
+function lock(){historicalPhones.clear();resetColumnFilters();pausedAssignments=new WeakMap();resetGeneralFt();clearFt();clearBatch("pol");clearBatch("via");histId=null;histVersion=0;histRecords=[];$("histRows").replaceChildren();$("histMapStatus").textContent="";resetPol();resetVia();catalogMods=[];catalogUnits=null;modalOrder=[];modalOrderReady=false;modalOrderBusy=false;$('modOrderStatus').textContent='';refreshCatalog('mod');refreshCatalog('unit');catalogReady={mod:false,unit:false};cancelCatalog('mod');cancelCatalog('unit');temporaryPol=[];temporaryVia=[];pendingStop?.();pendingStop=null;pending=[];$("pendingRows").replaceChildren();$("pendingError").textContent="";applyColumns("pendingRows");$("requestForm").reset();$("requestFields").replaceChildren();$("requestForm").hidden=true;resConfig={...resDefaults};$('resPreview').value='';subs.forEach(f=>f());subs=[];currentProfile=null;policeCache=[];carCache=[];users=[];editPol=editVia=null;renderCadastros();$('userRows').replaceChildren();applyColumns('userRows');$('userForm').reset();$('resText').value='';document.querySelectorAll('.rp-flag').forEach(x=>x.checked=false);$('pages').querySelectorAll('input:not([type=checkbox]),select').forEach(x=>{if(!x.readOnly&&!x.classList.contains('ppjmd-phone'))x.value=x.tagName==='SELECT'?x.options[0]?.value||'':''});refreshModeLocks();turns=structuredClone(defaultTurns);applyTurns();closeModal();$('protectedApp').hidden=true;$('loginBox').hidden=false;showScreen('menuScreen')}
+onAuthStateChanged(auth,u=>{let gen=++epoch;profileSub?.();lock();if(!u){loadLoginList();msg('Selecione o usuário e informe a senha.');return}msg('Verificando perfil...');profileSub=onSnapshot(doc(db,'usuarios',u.uid),snap=>{if(gen!==epoch)return;let p=snap.data();if(!p||p.ativo!==true||p.email!==u.email||!['ADMINISTRADOR','OPERADOR'].includes(p.perfil)){lock();msg('Perfil não autorizado.');return}currentProfile=p;let admin=p.perfil==='ADMINISTRADOR';document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=!admin);if(!admin){pendingStop?.();pendingStop=null;$('pendingRows').replaceChildren();applyColumns('pendingRows');if(document.querySelector('#paramsScreen.active,#usersScreen.active'))showScreen('menuScreen')}else if(!pendingStop){pendingStop=onSnapshot(collection(db,'solicitacoes_cadastro'),snap=>{pending=snap.docs.map(d=>({...d.data(),id:d.id}));$('pendingError').textContent='';$('pendingRows').innerHTML=pending.map((x,i)=>x.status==='PENDENTE'?reviewRow(x.tipo,x.dados,i):'').join('');applyColumns('pendingRows')},e=>$('pendingError').textContent='Erro: '+e.code)};$('who').textContent='— '+p.nome;$('usersBtn').hidden=p.perfil!=='ADMINISTRADOR';$('modAdmin').hidden=p.perfil!=='ADMINISTRADOR';if(p.perfil!=='ADMINISTRADOR'&&$('usersScreen').classList.contains('active'))showScreen('menuScreen');$('loginBox').hidden=true;$('protectedApp').hidden=false;renderCadastros();if(!subs.length){subs.push(onSnapshot(doc(db,'turnos','ordem_modalidades'),snap=>{if(gen!==epoch||!currentProfile)return;let list=snap.data()?.lista;modalOrder=Array.isArray(list)?[...new Set(list.filter(x=>typeof x==='string'))]:[];modalOrderReady=true;renderModalOrder();if(catalogReady.mod)refreshCatalog('mod');},e=>{modalOrderReady=false;$('modOrderStatus').textContent='Erro ao carregar a ordem: '+e.code;renderModalOrder();}));subs.push(onSnapshot(doc(db,'turnos','unidades'),snap=>{if(gen!==epoch||!currentProfile)return;let list=snap.data()?.lista;catalogUnits=Array.isArray(list)?list.filter(x=>typeof x==='string'&&x.trim()):null;refreshCatalog('unit')},e=>{$('unitCatalogStatus').textContent='Erro: '+e.code}));subs.push(onSnapshot(doc(db,'turnos','resenha'),snap=>{if(gen!==epoch||!currentProfile)return;let d=snap.data()||{};resConfig=Object.fromEntries(Object.entries(resDefaults).map(([k,v])=>[k,typeof d[k]===typeof v?d[k]:v]));renderResParams()},e=>{$('resParamsStatus').textContent='Erro ao carregar: '+e.code}));subs.push(onSnapshot(doc(db,'turnos','batalhao'),s=>{if(gen!==epoch||!currentProfile)return;let data=s.data()||{},next=structuredClone(defaultTurns);for(let p of Object.keys(next)){let t=data[p];if(Array.isArray(t)&&t.length===2&&t.every(v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v)))next[p]=t;}let old=turns[$('pelotao').value]||defaultTurns.A;turns=next;let now=turns[$('pelotao').value];document.querySelectorAll('#btl-service tr').forEach(r=>r.querySelectorAll('input[type=time]').forEach((el,i)=>{if(el.value===old[i])el.value=now[i]}));renderParams()},e=>{$('paramsStatus').textContent='Erro ao carregar padrões: '+e.code}));for(const col of ['policiais','viaturas','modalidades'])subs.push(onSnapshot(collection(db,col),s=>{if(gen!==epoch||!currentProfile)return;let rows=s.docs.map(d=>({...d.data(),id:d.id}));if(col==='policiais')policeCache=rows;if(col==='viaturas')carCache=rows;if(col==='modalidades'){catalogMods=rows;refreshCatalog('mod')}renderCadastros()},e=>alert('Erro de leitura: '+e.code))) }},e=>{lock();msg('Erro de perfil: '+e.code)})});
+$('resParamsForm').onsubmit=async e=>{e.preventDefault();if(currentProfile?.perfil!=='ADMINISTRADOR')return;try{await setDoc(doc(db,'turnos','resenha'),readResParams());$('resParamsStatus').textContent='Parâmetros salvos.'}catch(e){$('resParamsStatus').textContent='Erro ao salvar: '+e.message}};
+$('paramsForm').onsubmit=async e=>{e.preventDefault();if(currentProfile?.perfil!=='ADMINISTRADOR')return;try{let data={};for(let p of Object.keys(defaultTurns))data[p]=[$('turn'+p+'ini').value,$('turn'+p+'fim').value];await setDoc(doc(db,'turnos','batalhao'),data);$('paramsStatus').textContent='Padrões salvos no Firebase.'}catch(e){$('paramsStatus').textContent='Erro ao salvar: '+e.message}};
+window.saveRegistration=async(kind,id,d)=>{if(currentProfile?.perfil==='ADMINISTRADOR')return cloudSave(kind==='policial'?'policiais':'viaturas',id,d);let u=auth.currentUser;if(!u||!currentProfile||id)throw Error('Acesso negado');await addDoc(collection(db,'solicitacoes_cadastro'),{tipo:kind,dados:d,status:'PENDENTE',autor:u.uid,criadoEm:serverTimestamp()});if(auth.currentUser?.uid!==u.uid||!currentProfile)return;(kind==='policial'?temporaryPol:temporaryVia).push(d);renderCadastros();alert('Cadastro enviado para aprovação e disponível no mapa nesta sessão.');};
+window.cloudSave=async(col,id,data)=>{if(currentProfile?.perfil!=='ADMINISTRADOR')throw Error('Acesso negado');if(id)await updateDoc(doc(db,col,id),{...data,updatedAt:serverTimestamp()});else await addDoc(collection(db,col),{...data,createdAt:serverTimestamp()})};
+window.cloudDelete=async(col,id)=>{if(currentProfile?.perfil!=='ADMINISTRADOR')throw Error('Acesso negado');await deleteDoc(doc(db,col,id))};
+const originalMods=[...MODALIDADES],originalUnits=[...UNIDADES];
+let catalogMods=[],catalogUnits=null,catalogReady={mod:false,unit:false},catalogEdit={mod:null,unit:null};
+let modalOrder=[],modalOrderReady=false,modalOrderBusy=false;
+const modalKey=x=>x.id||'padrao_'+originalMods.indexOf(x.name);
+function orderModalRows(rows,order){const ranks=new Map(order.map((id,i)=>[id,i]));return [...rows].sort((a,b)=>{let ar=ranks.get(modalKey(a)),br=ranks.get(modalKey(b));if(ar!==undefined||br!==undefined)return (ar??Infinity)-(br??Infinity);if(order.length)return (a.createdAt??0)-(b.createdAt??0)||modalKey(a).localeCompare(modalKey(b),'pt-BR',{numeric:true});return 0;});}
+function catalogRows(k){return k==='mod'?orderModalRows(catalogMods.length?catalogMods.filter(x=>x.id!=="__catalogo").map(x=>({id:x.id,name:x.descricao||x.nome,term:x.termoResenha||'',semMotorista:x.semMotorista===true,cias:Array.isArray(x.cias)?x.cias:defaultModalCias(x.descricao||x.nome||''),createdAt:x.createdAt?.toMillis?.()||0})).filter(x=>x.name):originalMods.map(name=>({id:null,name,cias:defaultModalCias(name)})),modalOrder):(catalogUnits||originalUnits).map(name=>({name}));}
+window.resenhaModalidade=name=>catalogRows('mod').find(x=>x.name===name)?.term||name;
+function refreshCatalog(k){catalogReady[k]=true;let rows=catalogRows(k),arr=k==='mod'?MODALIDADES:UNIDADES,old=[...arr];arr.splice(0,arr.length,...rows.map(x=>x.name));if(k==='mod'){
+ modalScopes=Object.fromEntries(rows.map(x=>[x.name,x.cias]));
+ driverlessModes=new Set(rows.filter(x=>x.semMotorista).map(x=>personKey(x.name)));
+}else $('unitHints').replaceChildren(...rows.map(x=>new Option(x.name,x.name)));let selector=k==='mod'?'tbody[data-init] tr td:first-child select':'.unit-select';document.querySelectorAll(selector).forEach(el=>{let v=el.value,allowed=k==='mod'?modalidadesDaTabela(el.closest('tbody')?.id):arr;el.replaceChildren(new Option('Selecione',''),...allowed.map(x=>new Option(x,x)));if(v&&!allowed.includes(v))el.add(new Option(v+' (registro anterior)',v));el.value=v});if(k==='mod')refreshModeLocks();$(k+'CatalogRows').innerHTML=rows.map((x,i)=>`<tr>${k==='mod'?modalOrderCell(i,rows.length):''}<td>${esc(x.name)}</td>${k==='mod'?`<td>${esc(x.term||x.name)}</td>${modalCias.map(c=>`<td style="text-align:center"><input type="checkbox" style="width:auto" disabled ${x.cias.includes(c)?"checked":""} aria-label="${c}"></td>`).join('')}<td class="driver-cell"><input type="checkbox" aria-label="Sem motorista" disabled ${driverBlocked(x.name)?'checked':''}></td>`:''}<td><button type="button" onclick="editCatalog('${k}',${i})">EDITAR</button> <button type="button" class="danger" onclick="deleteCatalog('${k}',${i})">EXCLUIR</button></td></tr>`).join('');applyColumns(k+'CatalogRows');}
+function modalOrderCell(i,total){return `<td><div class="modal-order"><span>${i+1}</span><button type="button" data-modal-move="up" aria-label="Subir modalidade ${i+1}" title="Subir" onclick="moveModal(${i},-1)" ${i===0||!modalOrderReady||modalOrderBusy?'disabled':''}>↑</button><button type="button" data-modal-move="down" aria-label="Descer modalidade ${i+1}" title="Descer" onclick="moveModal(${i},1)" ${i===total-1||!modalOrderReady||modalOrderBusy?'disabled':''}>↓</button></div></td>`;}
+function renderModalOrder(){const filtered=$('modCatalogRows').dataset.filtered==='yes';let rows=catalogRows('mod');document.querySelectorAll('#modCatalogRows tr').forEach((r,i)=>{let up=r.querySelector('[data-modal-move="up"]'),down=r.querySelector('[data-modal-move="down"]');if(up)up.disabled=filtered||!modalOrderReady||modalOrderBusy||i===0;if(down)down.disabled=filtered||!modalOrderReady||modalOrderBusy||i===rows.length-1;});}
+window.redrawOrderButtons=renderModalOrder;
+window.moveModal=async(i,delta)=>{if($('modCatalogRows').dataset.filtered==='yes'||currentProfile?.perfil!=='ADMINISTRADOR'||!catalogReady.mod||!modalOrderReady||modalOrderBusy||![-1,1].includes(delta))return;let rows=catalogRows('mod'),j=i+delta;if(!rows[i]||!rows[j])return;const previous=[...modalOrder],next=rows.map(modalKey),gen=epoch;[next[i],next[j]]=[next[j],next[i]];modalOrderBusy=true;renderModalOrder();$('modOrderStatus').textContent='Salvando ordem...';try{await runTransaction(db,async tx=>{let ref=doc(db,'turnos','ordem_modalidades'),snap=await tx.get(ref),raw=snap.data()?.lista,current=Array.isArray(raw)?[...new Set(raw.filter(x=>typeof x==='string'))]:[];if(JSON.stringify(current)!==JSON.stringify(previous))throw Error('A ordem foi alterada em outra sessão. Tente novamente.');tx.set(ref,{lista:next});});if(gen!==epoch)return;if(JSON.stringify(modalOrder)===JSON.stringify(previous)){modalOrder=next;refreshCatalog('mod');}$('modOrderStatus').textContent='Ordem salva no Firebase.';}catch(e){if(gen===epoch)$('modOrderStatus').textContent='Não foi possível salvar a ordem: '+e.message;}finally{if(gen===epoch){modalOrderBusy=false;renderModalOrder();}}};
+function syncDriverFlag(){
+ const flag=$('modNoDriver'),fixed=noVehicleMode($('modName').value);
+ if(fixed&&!flag.disabled){flag.dataset.previous=String(flag.checked);flag.checked=true}
+ if(!fixed&&flag.disabled)flag.checked=flag.dataset.previous==='true';
+ flag.disabled=fixed;$('driverHint').hidden=!fixed;
+}
+$('modName').addEventListener('input',syncDriverFlag);
+window.cancelCatalog=k=>{catalogEdit[k]=null;$(k+'Name').value='';if(k==='mod'){$('modTerm').value='';$('modNoDriver').disabled=false;$('modNoDriver').checked=false;syncDriverFlag();$('modCias').querySelectorAll('input').forEach(el=>el.checked=false);}$(k+'Save').textContent='CADASTRAR'};
+window.editCatalog=(k,i)=>{if(currentProfile?.perfil!=='ADMINISTRADOR')return;let x=catalogRows(k)[i];if(!x)return;catalogEdit[k]=x;$(k+'Name').value=x.name;if(k==='mod'){$('modTerm').value=x.term||'';$('modNoDriver').disabled=false;$('modNoDriver').checked=!!x.semMotorista;syncDriverFlag();$('modCias').querySelectorAll('input').forEach(el=>el.checked=x.cias.includes(el.value));}$(k+'Save').textContent='SALVAR EDIÇÃO';$(k+'Name').focus()};
+for(let k of ['mod','unit'])$(k+'CatalogForm').onsubmit=async e=>{e.preventDefault();if(currentProfile?.perfil!=='ADMINISTRADOR'||!catalogReady[k])return;let name=$(k+'Name').value.trim().toUpperCase(),term=k==='mod'?$('modTerm').value.trim().toUpperCase():'',cias=k==='mod'?[...$('modCias').querySelectorAll('input:checked')].map(el=>el.value):[],semMotorista=k==='mod'&&!noVehicleMode(name)&&$('modNoDriver').checked,edit=catalogEdit[k],rows=catalogRows(k),status=$(k+'CatalogStatus'),button=$(k+'Save');if(!name)return;if(rows.some(x=>x.name.toUpperCase()===name&&x.name!==edit?.name))return status.textContent='Descrição já cadastrada.';button.disabled=true;try{if(k==='unit'){await runTransaction(db,async tx=>{let ref=doc(db,'turnos','unidades'),snap=await tx.get(ref),list=snap.data()?.lista||originalUnits;if(edit&&!list.includes(edit.name))throw Error('Registro alterado por outro usuário.');if(list.some(x=>x.toUpperCase()===name&&x!==edit?.name))throw Error('Descrição já cadastrada.');tx.set(ref,{lista:edit?list.map(x=>x===edit.name?name:x):[...list,name]})})}else if(!catalogMods.length){let list=edit?originalMods.map(x=>x===edit.name?name:x):[...originalMods,name];await runTransaction(db,async tx=>{let refs=originalMods.map((_,i)=>doc(db,'modalidades','padrao_'+i));let snaps=await Promise.all([tx.get(doc(db,"modalidades","__catalogo")),...refs.map(r=>tx.get(r))]);if(snaps.some(x=>x.exists()))throw Error('Lista já inicializada. Tente novamente.');tx.set(doc(db,"modalidades","__catalogo"),{inicializado:true});list.forEach((v,i)=>tx.set(doc(db,'modalidades','padrao_'+i),{descricao:v,termoResenha:v===name?term:'',semMotorista:v===name&&semMotorista,cias:v===name?cias:defaultModalCias(v)}))})}else{if(edit&&!catalogMods.some(x=>x.id===edit.id&&(x.descricao||x.nome)===edit.name))throw Error('Registro alterado por outro usuário.');await cloudSave('modalidades',edit?.id||null,{descricao:name,termoResenha:term,cias,semMotorista})}cancelCatalog(k);status.textContent='Registro salvo.'}catch(e){status.textContent='Erro: '+e.message}finally{button.disabled=false}};
+window.deleteCatalog=async(k,i)=>{if(currentProfile?.perfil!=='ADMINISTRADOR'||!catalogReady[k])return;let x=catalogRows(k)[i];if(!x||!confirm('Excluir '+x.name+'?'))return;let status=$(k+'CatalogStatus');try{if(k==='unit'){await runTransaction(db,async tx=>{let ref=doc(db,'turnos','unidades'),snap=await tx.get(ref),list=snap.data()?.lista||originalUnits;if(!list.includes(x.name))throw Error('Registro alterado.');tx.set(ref,{lista:list.filter(v=>v!==x.name)})})}else if(!x.id){await runTransaction(db,async tx=>{let marker=doc(db,'modalidades','__catalogo'),refs=originalMods.map((_,i)=>doc(db,'modalidades','padrao_'+i));let snaps=await Promise.all([tx.get(marker),...refs.map(r=>tx.get(r))]);if(snaps.some(v=>v.exists()))throw Error('Lista alterada. Tente novamente.');tx.set(marker,{inicializado:true});originalMods.forEach((v,i)=>{if(v!==x.name)tx.set(refs[i],{descricao:v,cias:defaultModalCias(v)})})})}else{await runTransaction(db,async tx=>{let ref=doc(db,'modalidades',x.id),snap=await tx.get(ref);if(!snap.exists()||(snap.data().descricao||snap.data().nome)!==x.name)throw Error('Registro alterado.');tx.set(doc(db,'modalidades','__catalogo'),{inicializado:true});tx.delete(ref)})}cancelCatalog(k);status.textContent='Registro excluído.'}catch(e){status.textContent='Erro: '+e.message}};
+window.clearUser=()=>{$('userForm').reset();$('editUid').value='';$('userLogin').readOnly=false};
+window.syncLoginDirectory=async()=>{if(currentProfile?.perfil!=='ADMINISTRADOR')return;try{let [profiles,existing]=await Promise.all([getDocs(collection(db,'usuarios')),getDocs(collection(db,'login_publico'))]);let names=new Set(profiles.docs.map(d=>d.data()).filter(p=>p.ativo===true&&['ADMINISTRADOR','OPERADOR'].includes(p.perfil)&&typeof p.usuario==='string'&&/^[a-z0-9._-]{2,40}$/.test(p.usuario)&&p.email===p.usuario+'@servicodedia18bpmm.com.br').map(p=>p.usuario));let ops=[...existing.docs.filter(d=>!names.has(d.id)).map(d=>['delete',d.ref]),...[...names].map(n=>['set',doc(db,'login_publico',n)])];for(let i=0;i<ops.length;i+=400){let batch=writeBatch(db);for(let [kind,ref] of ops.slice(i,i+400)){if(kind==='delete')batch.delete(ref);else batch.set(ref,{usuario:ref.id});}await batch.commit();}return true;}catch(e){alert('Não foi possível atualizar a lista de login: '+e.message);return false;}};
+window.refreshUsers=async()=>{if(currentProfile?.perfil!=='ADMINISTRADOR')return;try{const gen=epoch,s=await getDocs(collection(db,'usuarios'));if(gen!==epoch||currentProfile?.perfil!=='ADMINISTRADOR')return;users=s.docs.map(d=>({...d.data(),uid:d.id}));$('userRows').innerHTML=users.map((u,i)=>`<tr>${dataCells([u.nome,u.usuario,u.perfil,u.ativo?'SIM':'NÃO'])}<td><button type="button" onclick="editUser(${i})">Editar</button></td></tr>`).join('');applyColumns('userRows')}catch(e){alert(e.message)}};
+window.editUser=i=>{let u=users[i];$('editUid').value=u.uid;$('userName').value=u.nome;$('userLogin').value=u.usuario;$('userLogin').readOnly=true;$('userRole').value=u.perfil;$('userActive').value=String(u.ativo);$('userPassword').value=''};
+$('userForm').onsubmit=async e=>{e.preventDefault();try{await httpsCallable(fn,'saveUser')({uid:$('editUid').value||null,nome:$('userName').value,usuario:$('userLogin').value,senha:$('userPassword').value,perfil:$('userRole').value,ativo:$('userActive').value==='true'});clearUser();refreshUsers();await syncLoginDirectory()}catch(e){alert(e.message)}};
+
+let pendingStop=null,pending=[];
+window.openRequest=()=>{let f=$('requestForm');f.hidden=false;$('requestFields').innerHTML=type==='policial'?`<label>Graduação<select name="graduacao" required>${$('cadGrad').innerHTML}</select></label><label>RE<input name="re" required maxlength="30"></label><label>CIA<select name="cia" required>${$('cadPolCia').innerHTML}</select></label><label>QRA<input name="qra" required oninput="this.value=this.value.toLocaleUpperCase('pt-BR')" onblur="this.value=normalizeQra(this.value)"></label><label>Telefone<input name="telefone" maxlength="40"></label><label>Unidade Ext.<select name="unidadeExt" onchange="syncPoliceCia(this,this.form.elements.cia)"><option>NÃO</option><option>SIM</option></select></label><label hidden>UNIDADE DE ORIGEM<input disabled list="unitHints" name="unidadeOrigem" maxlength="120" placeholder="Digite ou selecione"></label>`:`<label>CIA<select name="cia">${$('cadCia').innerHTML}</select></label><label>Prefixo<input name="prefixo" required maxlength="40"></label><label><input type="radio" name="tipoRodas" value="4" required> 4 RODAS</label> <label><input type="radio" name="tipoRodas" value="2" required> 2 RODAS</label>`;};
+$('requestForm').onsubmit=async e=>{e.preventDefault();let f=e.currentTarget,b=f.querySelector('button'),kind=type,d=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()])),dest=target,row=encRow,u=auth.currentUser;if(!u||!currentProfile||!['policial','viatura'].includes(kind))return;if(kind==='policial'){d.qra=normalizeQra(d.qra);d.unidadeOrigem=originFor(d.unidadeExt,d.unidadeOrigem);if(d.unidadeExt==='SIM')d.cia='';}if(kind==='policial'&&((d.unidadeExt!=='SIM'&&!d.cia)||!d.re||!d.qra||!d.graduacao||telRequired(d.graduacao)&&!d.telefone)||kind==='viatura'&&(!d.prefixo||!['2','4'].includes(d.tipoRodas)))return alert('Preencha os campos obrigatórios.');b.disabled=true;try{await addDoc(collection(db,'solicitacoes_cadastro'),{tipo:kind,dados:d,status:'PENDENTE',autor:u.uid,criadoEm:serverTimestamp()});if(auth.currentUser?.uid!==u.uid||!currentProfile)return;if(kind==='policial'){temporaryPol.push(d);dest.value=`${d.graduacao} ${d.re} ${d.qra}`;let phone=row?.querySelector('.phone');if(phone)phone.value=d.telefone}else{temporaryVia.push(d);dest.value=d.prefixo+' - '+d.cia}renderCadastros();closeModal();alert('Solicitação enviada. Registro disponível neste mapa, aguardando aprovação.')}catch(e){alert(e.message)}finally{b.disabled=false}};
+window.reviewRequest=async(i,approve)=>{if(currentProfile?.perfil!=='ADMINISTRADOR'||!confirm(approve?'Aprovar cadastro?':'Recusar cadastro?'))return;let x=pending[i];try{await runTransaction(db,async tx=>{let ref=doc(db,'solicitacoes_cadastro',x.id),snap=await tx.get(ref),v=snap.data();if(v?.status!=='PENDENTE')throw Error('Solicitação já analisada.');if(approve){if(v.tipo==='policial'&&v.dados.unidadeExt!=='SIM'&&!['EM','1ª','2ª','3ª','FT'].includes(v.dados.cia))throw Error('Solicitação antiga sem CIA. Recuse e solicite novo cadastro.');if(v.tipo==='viatura'&&!['2','4'].includes(v.dados.tipoRodas))throw Error('Solicitação sem tipo de rodas. Recuse e solicite novo cadastro.');let col=v.tipo==='policial'?'policiais':'viaturas';tx.set(doc(db,col,'sol_'+x.id),{...v.dados,...(v.tipo==='policial'?{qra:normalizeQra(v.dados.qra),unidadeOrigem:originFor(v.dados.unidadeExt,v.dados.unidadeOrigem),cia:v.dados.unidadeExt==='SIM'?'':v.dados.cia}:{}),createdAt:serverTimestamp()})}tx.update(ref,{status:approve?'APROVADO':'RECUSADO',revisor:auth.currentUser.uid,revisadoEm:serverTimestamp()})})}catch(e){alert(e.message)}};
+
+const batchKinds=['pol','via'];
+function clearBatch(k){$('batch-'+k+'-cia').value='';$('batch-'+k+'-count').value='0';$('batch-'+k+'-rows').replaceChildren();$('batch-'+k+'-save').hidden=true;$('batch-'+k+'-status').textContent='';}
+function batchRow(k,i){let tr=document.createElement('tr');tr.innerHTML=k==='pol'?`<td>${i+1}</td><td><select data-f="graduacao">${$('cadGrad').innerHTML}</select></td><td><input data-f="re" maxlength="30"></td><td><input data-f="qra"></td><td><input data-f="telefone" maxlength="40"></td><td><select data-f="unidadeExt" onchange="syncPoliceCia(this,null)"><option>NÃO</option><option>SIM</option></select></td><td><label hidden><input aria-label="Unidade de origem" data-f="unidadeOrigem" list="unitHints" disabled maxlength="120" placeholder="Digite ou selecione"></label></td>`:`<td>${i+1}</td><td><input data-f="prefixo" maxlength="40"></td><td><select data-f="tipoRodas"><option value="">Selecione</option><option value="4">4 RODAS</option><option value="2">2 RODAS</option></select></td>`;if(k==='pol'){let f=n=>tr.querySelector('[data-f="'+n+'"]');f('qra').oninput=()=>{f('qra').value=f('qra').value.toLocaleUpperCase('pt-BR')};f('qra').onblur=()=>{f('qra').value=normalizeQra(f('qra').value)};}return tr;}
+function resizeBatch(k){let c=$('batch-'+k+'-count'),host=$('batch-'+k+'-rows'),n=Number(c.value),body=host.querySelector('tbody'),old=body?.rows.length||0;if(n<old&&!confirm('Remover as últimas linhas do lote?')){c.value=String(old);return;}if(!n){clearBatch(k);return;}if(!body){let table=document.createElement('table');table.innerHTML='<thead><tr>'+ (k==='pol'?['Nº','Graduação','RE','QRA','Telefone','Unidade Ext.','Unidade de origem']:['Nº','Prefixo','Tipo']).map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody></tbody>';host.append(table);body=table.tBodies[0];}while(body.rows.length>n)body.deleteRow(-1);while(body.rows.length<n)body.append(batchRow(k,body.rows.length));$('batch-'+k+'-save').hidden=false;}
+async function saveBatch(k){let u=auth.currentUser,profile=currentProfile;if(!u||!profile)return;let status=$('batch-'+k+'-status'),host=$('batch-'+k+'-rows'),button=$('batch-'+k+'-save'),count=$('batch-'+k+'-count'),rows=[...host.querySelectorAll('tbody tr')],data=[],keys=new Set(),pol=k==='pol',key=d=>String(pol?d.re:d.prefixo).trim().toUpperCase(),existing=new Set((pol?getPols():getVias()).map(key));try{for(let [i,row] of rows.entries()){let d=Object.fromEntries([...row.querySelectorAll('[data-f]')].map(el=>[el.dataset.f,el.value.trim()]));d.cia=$('batch-'+k+'-cia').value;if(pol){d.qra=normalizeQra(d.qra);d.unidadeOrigem=originFor(d.unidadeExt,d.unidadeOrigem);if(d.unidadeExt==='SIM')d.cia='';if(!d.graduacao||!d.re||!d.qra||(d.unidadeExt!=='SIM'&&!d.cia)||(telRequired(d.graduacao)&&!d.telefone))throw Error('Linha '+(i+1)+': preencha os campos obrigatórios.');}else if(!d.cia||!d.prefixo||!['2','4'].includes(d.tipoRodas))throw Error('Linha '+(i+1)+': preencha CIA, prefixo e tipo.');if(keys.has(key(d))||existing.has(key(d)))throw Error('Linha '+(i+1)+': RE ou prefixo já cadastrado ou repetido no lote.');keys.add(key(d));data.push(d);}if(!data.length)return;button.disabled=count.disabled=$('batch-'+k+'-cia').disabled=true;host.querySelectorAll('input,select').forEach(el=>el.disabled=true);let batch=writeBatch(db),adm=profile.perfil==='ADMINISTRADOR';for(let d of data){let col=adm?(pol?'policiais':'viaturas'):'solicitacoes_cadastro';batch.set(doc(collection(db,col)),adm?{...d,createdAt:serverTimestamp()}:{tipo:pol?'policial':'viatura',dados:d,status:'PENDENTE',autor:u.uid,criadoEm:serverTimestamp()});}await batch.commit();if(auth.currentUser?.uid!==u.uid)return;if(!adm)(pol?temporaryPol:temporaryVia).push(...data);renderCadastros();clearBatch(k);status.textContent=data.length+' registro(s) '+(adm?'salvos.':'enviados para aprovação e disponíveis nesta sessão.');}catch(e){status.textContent='Lote não concluído: '+e.message;}finally{button.disabled=count.disabled=$('batch-'+k+'-cia').disabled=false;host.querySelectorAll('input,select').forEach(el=>el.disabled=false);if(pol)host.querySelectorAll('[data-f=unidadeExt]').forEach(ext=>syncPoliceCia(ext,null));}}
+for(let k of batchKinds){let c=$('batch-'+k+'-count');for(let i=1;i<=20;i++)c.add(new Option(String(i),String(i)));c.onchange=()=>resizeBatch(k);$('batch-'+k+'-save').onclick=()=>saveBatch(k);}
+</script></body></html>
